@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "投资消化笔记",
+  "short_name": "投资笔记",
+  "description": "每日 A/H 股投资消化笔记：龙龙版速查卷 + 详细版五卷复盘，支持离线阅读",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "theme_color": "#0b1220",
+  "background_color": "#0b1220",
+  "categories": ["finance", "books", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
