@@ -238,6 +238,10 @@ li{margin:6px 0}
     <textarea id="judgeTo" placeholder="我认为＿，因为＿，如果＿发生我就错了"></textarea>
     <label>历史判断（点一条可回看 / 修改）</label>
     <div id="judgeHist"></div>
+    <div class="jfoot" style="margin-top:12px">
+      <button class="jbtn" id="judgeExport" style="margin-top:0">导出为 txt（换机带走用）</button>
+      <button class="jbtn" id="judgeCopy" style="margin-top:0">复制全部</button>
+    </div>
     <div class="row">
       <button class="no" id="judgeDel">删除本条</button>
       <button class="ok" id="judgeSave">保存</button>
@@ -323,6 +327,36 @@ function judgeHist(){
     + '<div class="jk">' + k.replace(/-/g,'.') + (k===todayKey()?' · 今天':'') + '</div>'
     + '<div class="jt">' + esc(a[k].t) + '</div></div>').join('');
   box.querySelectorAll('.jitem').forEach(el=>{ el.onclick = ()=> judgeOpen(el.dataset.k); });
+}
+function judgeExportText(){
+  const a = judgeAll();
+  const ks = Object.keys(a).filter(k=>a[k] && a[k].t).sort();
+  if(!ks.length) return '';
+  const out = ['# 我的判断备份 · 导出于 ' + todayKey(), ''];
+  ks.forEach(k=>{
+    out.push('## ' + k.replace(/-/g,'.'));
+    out.push(a[k].t);
+    out.push('');
+  });
+  return out.join('\n');
+}
+function judgeExport(){
+  const txt = judgeExportText();
+  if(!txt){ toast('还没有可导出的判断'); return; }
+  const blob = new Blob([txt], {type: 'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = '我的判断_' + todayKey() + '.txt';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 5000);
+  toast('已导出为 txt');
+}
+function judgeCopy(){
+  const txt = judgeExportText();
+  if(!txt){ toast('还没有可复制的判断'); return; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>toast('已复制全部判断'), ()=>toast('复制失败，请用导出'));
+  } else { toast('此环境不支持复制，请用导出'); }
 }
 function judgeOpen(k){
   judgeEditing = k || (state.home ? todayKey() : state.key);
@@ -420,6 +454,8 @@ $('judgeSave').onclick = ()=>{
   judgeDot(); judgeCard();
   toast('已保存 · 只存本机');
 };
+$('judgeExport').onclick = ()=> judgeExport();
+$('judgeCopy').onclick = ()=> judgeCopy();
 $('judgeDel').onclick = ()=>{
   if(!judgeEditing) return;
   if(!judgeGet(judgeEditing)){ toast('这条还没有记录'); return; }
