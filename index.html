@@ -155,6 +155,32 @@ li{margin:6px 0}
   border-radius:999px;opacity:0;transition:.25s;pointer-events:none;max-width:82vw;text-align:center;
   box-shadow:0 8px 24px rgba(17,24,39,.28)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+/* ===== 我的判断 ===== */
+.hbtn{position:relative}
+.hbtn .dot{display:none;position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;
+  background:#ef4444;box-shadow:0 0 0 2px #fff}
+.hbtn .dot.on{display:block}
+.jcard{margin:16px 0 4px;padding:14px 15px;border-radius:16px;border:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(20,184,166,.10),rgba(14,165,233,.10))}
+.jhd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.jhd b{font-size:14px;color:#0f172a}
+.jhd span{font-size:11.5px;color:#6b7280;font-weight:700}
+.jtxt{white-space:pre-wrap;word-break:break-word;line-height:1.78;font-size:14.5px;color:#111827;margin-top:9px}
+.jfoot{margin-top:10px;font-size:11.5px;color:#6b7280;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.jempty{font-size:12.5px;color:#6b7280;line-height:1.68;margin-top:8px}
+.jbtn{border:0;border-radius:11px;padding:8px 14px;font-size:12.5px;font-weight:800;background:#fff;
+  color:#0f766e;cursor:pointer;font-family:inherit;box-shadow:0 1px 4px rgba(15,23,42,.1);margin-top:10px}
+.jfoot .jbtn{margin-top:0;padding:5px 11px;font-size:11.5px}
+#judgeTo{width:100%;box-sizing:border-box;min-height:98px;padding:11px 12px;border:1px solid var(--line);
+  border-radius:13px;font-size:15px;line-height:1.72;font-family:inherit;color:var(--ink);
+  background:#fff;resize:vertical;outline:none}
+#judgeTo:focus{border-color:rgba(14,165,233,.6);box-shadow:0 0 0 3px rgba(14,165,233,.12)}
+#judgeHist{max-height:32vh;overflow:auto;margin-top:4px;scrollbar-width:thin}
+.jitem{padding:9px 0;border-top:1px dashed var(--line);cursor:pointer}
+.jitem:first-child{border-top:0}
+.jitem .jk{font-size:11.5px;font-weight:800;color:#0e7490}
+.jitem .jt{font-size:13px;color:#374151;line-height:1.6;margin-top:3px;white-space:pre-wrap;word-break:break-word}
+.sheet .box.tall{max-height:88vh;overflow:auto}
 </style>
 </head>
 <body>
@@ -163,6 +189,7 @@ li{margin:6px 0}
     <button class="hbtn" id="homeBtn" title="日历">🏠</button>
     <div class="htitle"><b id="docTitle">12/18 周五</b><i id="docSub">🐲 龙龙版 · 速查卷</i></div>
     <button class="hbtn" id="calBtn" title="回到日历">📅</button>
+    <button class="hbtn" id="judgeBtn" title="我的判断">✍️<i class="dot"></i></button>
     <button class="hbtn" id="setBtn" title="阅读设置">⚙️</button>
   </div>
 </header>
@@ -178,6 +205,7 @@ li{margin:6px 0}
     </div>
     <div id="daynav"></div>
     <div id="daybody" class="card"></div>
+    <div id="myjudge" class="hide"></div>
   </div>
 </div>
 
@@ -200,6 +228,20 @@ li{margin:6px 0}
       <button data-fs="18">大</button><button data-fs="20">特大</button>
     </div>
     <div class="row"><button class="no" id="closeSheet">关闭</button><button class="ok" id="goDate">跳转</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="judgeSheet">
+  <div class="box tall">
+    <h3>✍️ 我的判断 · <span id="judgeDate">—</span></h3>
+    <label id="judgeTip">一天一条，30 秒写完，别写长</label>
+    <textarea id="judgeTo" placeholder="我认为＿，因为＿，如果＿发生我就错了"></textarea>
+    <label>历史判断（点一条可回看 / 修改）</label>
+    <div id="judgeHist"></div>
+    <div class="row">
+      <button class="no" id="judgeDel">删除本条</button>
+      <button class="ok" id="judgeSave">保存</button>
+    </div>
   </div>
 </div>
 
@@ -226,6 +268,71 @@ function setFont(v){
 function toast(msg){
   const t = $('toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(t._tm); t._tm = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+/* ===== 我的判断：只写本机 localStorage，不上传、不进站点文件 ===== */
+const LS_JUDGE = 'zz_judge_v1';
+let judgeEditing = null;
+const pad2 = n => (n<10?'0':'')+n;
+function todayKey(){
+  const d = new Date();
+  return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+}
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function judgeAll(){
+  try{ const o = JSON.parse(localStorage.getItem(LS_JUDGE)||'{}'); return (o && typeof o==='object') ? o : {}; }
+  catch(e){ return {}; }
+}
+function judgeGet(k){ const a = judgeAll(); return (a[k] && a[k].t) ? a[k] : null; }
+function judgeSet(k, t){
+  const a = judgeAll();
+  if(!t || !String(t).trim()) delete a[k];
+  else a[k] = {t: String(t).trim(), ts: Date.now()};
+  try{ localStorage.setItem(LS_JUDGE, JSON.stringify(a)); }
+  catch(e){ toast('本机存储不可用，保存失败'); }
+}
+function judgeDot(){
+  const d = document.querySelector('#judgeBtn .dot');
+  if(d) d.classList.toggle('on', !judgeGet(todayKey()));
+}
+function judgeCard(){
+  const box = $('myjudge'); if(!box) return;
+  if(state.home){ box.innerHTML = ''; box.classList.add('hide'); return; }
+  box.classList.remove('hide');
+  const k = state.key, rec = judgeGet(k);
+  box.innerHTML = '<div class="jcard">'
+    + '<div class="jhd"><b>✍️ 我的判断</b><span>' + k.replace(/-/g,'.') + ' · 只存本机</span></div>'
+    + (rec
+        ? '<div class="jtxt">' + esc(rec.t) + '</div>'
+          + '<div class="jfoot">写于 ' + new Date(rec.ts).toLocaleString('zh-CN',{hour12:false})
+          + '<button class="jbtn" id="judgeEdit">修改</button></div>'
+        : '<div class="jempty">这天还没写。一句话就够：我认为＿，因为＿，如果＿发生我就错了。</div>'
+          + '<button class="jbtn" id="judgeEdit">现在写</button>')
+    + '</div>';
+  const e = $('judgeEdit');
+  if(e) e.onclick = ()=> judgeOpen(k);
+}
+function judgeHist(){
+  const a = judgeAll();
+  const ks = Object.keys(a).filter(k=>a[k] && a[k].t).sort().reverse().slice(0,60);
+  const box = $('judgeHist'); if(!box) return;
+  if(!ks.length){ box.innerHTML = '<div class="jempty">还没有历史记录。</div>'; return; }
+  box.innerHTML = ks.map(k=>'<div class="jitem" data-k="'+k+'">'
+    + '<div class="jk">' + k.replace(/-/g,'.') + (k===todayKey()?' · 今天':'') + '</div>'
+    + '<div class="jt">' + esc(a[k].t) + '</div></div>').join('');
+  box.querySelectorAll('.jitem').forEach(el=>{ el.onclick = ()=> judgeOpen(el.dataset.k); });
+}
+function judgeOpen(k){
+  judgeEditing = k || (state.home ? todayKey() : state.key);
+  const rec = judgeGet(judgeEditing);
+  $('judgeDate').textContent = judgeEditing.replace(/-/g,'.');
+  $('judgeTo').value = (rec && rec.t) || '';
+  $('judgeTip').textContent = rec ? '已有记录，改完点保存覆盖' : '一天一条，30 秒写完，别写长';
+  judgeHist();
+  $('judgeSheet').classList.add('show');
+  setTimeout(()=>{ try{ $('judgeTo').focus(); }catch(e){} }, 150);
 }
 
 function renderTabs(){
@@ -298,10 +405,31 @@ function renderDay(){
   window.scrollTo({top:0});
 }
 
-function render(){ if(state.home) renderHome(); else renderDay(); }
+function render(){ if(state.home) renderHome(); else renderDay(); judgeCard(); judgeDot(); }
 
 // 事件
 $('homeBtn').onclick = ()=>{ state.home=true; render(); };
+$('judgeBtn').onclick = ()=>{ judgeOpen(state.home ? todayKey() : state.key); };
+$('judgeSheet').onclick = e=>{ if(e.target.id==='judgeSheet') $('judgeSheet').classList.remove('show'); };
+$('judgeSave').onclick = ()=>{
+  const t = $('judgeTo').value.trim();
+  if(!judgeEditing) judgeEditing = todayKey();
+  if(!t){ toast('写一句再保存'); return; }
+  judgeSet(judgeEditing, t);
+  $('judgeSheet').classList.remove('show');
+  judgeDot(); judgeCard();
+  toast('已保存 · 只存本机');
+};
+$('judgeDel').onclick = ()=>{
+  if(!judgeEditing) return;
+  if(!judgeGet(judgeEditing)){ toast('这条还没有记录'); return; }
+  if(!confirm('删除 ' + judgeEditing.replace(/-/g,'.') + ' 的判断？')) return;
+  judgeSet(judgeEditing, '');
+  $('judgeTo').value = '';
+  $('judgeTip').textContent = '已删除，可重新写';
+  judgeHist(); judgeDot(); judgeCard();
+  toast('已删除这条判断');
+};
 $('calBtn').onclick = ()=>{ state.home=true; render(); };
 $('setBtn').onclick = ()=>{ $('datePick').value = state.key; $('sheet').classList.add('show'); };
 $('closeSheet').onclick = ()=> $('sheet').classList.remove('show');
