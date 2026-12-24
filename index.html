@@ -181,6 +181,34 @@ li{margin:6px 0}
 .jitem .jk{font-size:11.5px;font-weight:800;color:#0e7490}
 .jitem .jt{font-size:13px;color:#374151;line-height:1.6;margin-top:3px;white-space:pre-wrap;word-break:break-word}
 .sheet .box.tall{max-height:88vh;overflow:auto}
+
+/* ===== 信息图画廊 ===== */
+.docbtn.ct { background:#EEF2FF; border-color:#C7D2FE; color:#3730A3; }
+.docbtn.ct.sel { background:#3B5BDB; color:#fff; border-color:#3B5BDB; }
+.ctwrap { padding:2px 0 10px; }
+.cthd { display:flex; align-items:center; gap:8px; margin:14px 0 6px; font-size:15px; font-weight:800; }
+.cthd .ctbar { width:5px; height:17px; border-radius:2px; background:#3B5BDB; }
+.cthd small { margin-left:auto; font-size:11px; color:#64748B; font-weight:400; }
+.ctnote { font-size:12px; line-height:1.65; color:#64748B; background:#F8FAFC;
+  border-left:3px solid #CBD5E1; padding:9px 12px; border-radius:4px; margin:8px 0 14px; }
+.ctgroup { margin:14px 0 18px; }
+.ctgroup .gttl { display:flex; align-items:center; gap:8px; font-size:15px; font-weight:800;
+  padding-bottom:7px; border-bottom:2px solid #1E293B; margin-bottom:10px; }
+.ctgroup .gttl small { margin-left:auto; font-size:11px; font-weight:400; color:#64748B; }
+.ctgrid { display:grid; grid-template-columns:repeat(2,1fr); gap:11px; }
+.ctgrid.dtgrid { grid-template-columns:repeat(2,1fr); }
+.ctitem { background:#fff; border:1px solid #DCE3EC; border-radius:7px; overflow:hidden; display:flex; flex-direction:column; }
+.ctitem a.pic { display:block; background:#F1F5F9; }
+.ctitem img { width:100%; height:auto; display:block; }
+.ctitem .cap { padding:7px 10px; display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; }
+.ctitem .cap .no { font-size:10px; font-weight:800; color:#fff; background:#3B5BDB; padding:2px 7px; border-radius:3px; }
+.ctitem .cap .no.dt { background:#2B8A3E; }
+.ctitem .cap a { margin-left:auto; font-size:11px; font-weight:600; color:#3B5BDB; text-decoration:none; }
+.ctpdfs { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.ctpdfs a { display:inline-block; font-size:12px; font-weight:700; padding:6px 12px; border-radius:5px;
+  background:#EDF2FF; color:#3B5BDB; text-decoration:none; border:1px solid #C7D2FE; }
+.ctpdfs a.dt { background:#EBFBEE; color:#2B8A3E; border-color:#B2F2BB; }
+@media(max-width:640px){ .ctgrid,.ctgrid.dtgrid{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -200,6 +228,7 @@ li{margin:6px 0}
     <div class="docbtns">
       <button class="docbtn ll sel" data-d="longlong">🐲 龙龙版<span class="sub">速查卷 · 3 分钟</span></button>
       <button class="docbtn dt" data-d="detail">🐉 详细版<span class="sub">五卷详细 · 全文</span></button>
+      <button class="docbtn ct" data-d="charts">🖼 信息图<span class="sub">龙龙2张 · 详细6张</span></button>
       <button class="docbtn br off" data-d="brief" disabled>📰 每日简报<span class="sub">待启用</span></button>
       <button class="docbtn rv off" data-d="review" disabled>📊 本周复盘<span class="sub">待启用</span></button>
     </div>
@@ -375,7 +404,7 @@ function renderTabs(){
     if(b.dataset.d==='brief'||b.dataset.d==='review') return;
     b.classList.toggle('sel', b.dataset.d===state.view);
   });
-  $('docSub').textContent = state.view==='longlong' ? '🐲 龙龙版 · 速查卷' : '🐉 详细版 · 五卷';
+  $('docSub').textContent = state.view==='charts' ? '🖼 信息图 · 速查/精读' : (state.view==='longlong' ? '🐲 龙龙版 · 速查卷' : '🐉 详细版 · 五卷');
 }
 
 function renderHome(){
@@ -396,7 +425,64 @@ function renderHome(){
   $('daynav').innerHTML='';
 }
 
+
+/* ===== 信息图画廊（由 charts-manifest.json 驱动；日更只需追加 manifest 条目） ===== */
+let CHART_DATA = null;
+function chartItemHtml(c, idx, kind){
+  const pdf = (c.pdf || (CHART_DATA && CHART_DATA.pdf && CHART_DATA.pdf[kind])) || '';
+  return `<div class="ctitem">
+    <a class="pic" href="${c.file}" target="_blank" rel="noopener"><img loading="lazy" src="${c.file}" alt="${c.name}"></a>
+    <div class="cap"><span class="no ${kind==='dt'?'dt':''}">${idx}</span><span>${c.name}</span>
+    ${pdf ? `<a href="${pdf}" target="_blank" rel="noopener">下载本卷 PDF ↗</a>` : ''}</div>
+  </div>`;
+}
+function renderChartsHtml(){
+  if(!CHART_DATA || !CHART_DATA.days || !CHART_DATA.days.length){
+    return '<div class="ctwrap"><div class="ctnote">暂无信息图。每天文字版到位后，龙龙版 2 张（3 分钟速查）＋ 详细版 4–6 张（结构化精读）会上传到这里。</div></div>';
+  }
+  const groups = CHART_DATA.days.map(d=>{
+    const ll = (d.ll||[]).map((c,i)=>chartItemHtml(c, '速查 '+(i+1), 'll')).join('');
+    const dt = (d.dt||[]).map((c,i)=>chartItemHtml(c, '精读 '+(i+1), 'dt')).join('');
+    const pdfs = [];
+    if(d.pdf && d.pdf.ll) pdfs.push(`<a href="${d.pdf.ll}" target="_blank" rel="noopener">🐲 下载龙龙版合集 PDF</a>`);
+    if(d.pdf && d.pdf.dt) pdfs.push(`<a class="dt" href="${d.pdf.dt}" target="_blank" rel="noopener">🐉 下载详细版合集 PDF</a>`);
+    return `<div class="ctgroup">
+      <div class="gttl"><span class="ctbar"></span>${d.title || d.key}
+      <small>${d.key} · 点击图片可放大查看</small></div>
+      <div class="cthd" style="margin:6px 0 7px">🐲 龙龙版 · 速查卷 <small>${(d.ll||[]).length} 张 · 约 3 分钟</small></div>
+      <div class="ctgrid">${ll}</div>
+      <div class="cthd" style="margin:16px 0 7px">🐉 详细版 · 精读卷 <small>${(d.dt||[]).length} 张 · 全量个股</small></div>
+      <div class="ctgrid dtgrid">${dt}</div>
+      ${pdfs.length?`<div class="ctpdfs">${pdfs.join('')}</div>`:''}
+    </div>`;
+  }).join('');
+  return `<div class="ctwrap">
+    <div class="ctnote">📌 分层口径：<b>龙龙版 2 张</b>＝一句话＋十板块唯一关键锚/最大风险/速查个股＋关键数字与观察项，3 分钟读完；
+    <b>详细版 4–6 张</b>＝核心概念图谱＋全量个股清单＋数据对比＋链路/节奏/风险闸门。图片点击放大，长按可保存。全部数字为材料原文口径，不构成投资建议。</div>
+    ${groups}</div>`;
+}
+function renderCharts(){
+  state.home = false;
+  $('docTitle').textContent = '信息图';
+  renderTabs();
+  $('calview').classList.add('hide');
+  $('app').classList.remove('hide');
+  $('daybody').classList.remove('hide');
+  $('daynav').innerHTML = '';
+  $('daybody').innerHTML = CHART_DATA ? renderChartsHtml()
+    : '<div class="ctwrap"><div class="ctnote">正在加载信息图…</div></div>';
+  $('prevBtn').disabled = true; $('nextBtn').disabled = true;
+  window.scrollTo({top:0});
+}
+function loadCharts(){
+  fetch('charts-manifest.json', {cache:'no-store'})
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('manifest '+r.status)))
+    .then(j => { CHART_DATA = j; if(state.view==='charts') renderCharts(); })
+    .catch(() => { CHART_DATA = {days:[]}; if(state.view==='charts') renderCharts(); });
+}
+
 function renderDay(){
+  if(state.view==='charts'){ renderCharts(); return; }
   state.home = false;
   const it = byKey(state.key);
   $('docTitle').textContent = fmtTitle(it);
@@ -440,6 +526,7 @@ function renderDay(){
 }
 
 function render(){ if(state.home) renderHome(); else renderDay(); judgeCard(); judgeDot(); }
+loadCharts();
 
 // 事件
 $('homeBtn').onclick = ()=>{ state.home=true; render(); };

@@ -1,10 +1,11 @@
 /* 投资消化笔记 Service Worker —— 保底离线可读，内容始终网络优先取新 */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'invest-digest-' + VERSION;
 const SCOPE = new URL('./', self.location.href).href;
 const CORE = [
   SCOPE,
   SCOPE + 'index.html',
+  SCOPE + 'charts-manifest.json',
   SCOPE + 'manifest.json',
   SCOPE + 'icon-192.png',
   SCOPE + 'icon-512.png',
