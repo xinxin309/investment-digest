@@ -213,6 +213,55 @@ li{margin:6px 0}
 .ctin { margin:14px 0 18px; }
 .ctin .cthd { margin:0 0 9px; font-size:14px; }
 @media(max-width:640px){ .ctgrid,.ctgrid.dtgrid{ grid-template-columns:1fr; } }
+
+/* ===== 手机速查卡（原生文字，秒开不卡） ===== */
+.fastbox { margin:14px 0 12px; }
+.fastbox .fhd { display:flex; align-items:center; gap:8px; font-size:16px; font-weight:800; margin-bottom:8px; }
+.fastbox .fhd small { margin-left:auto; font-size:11px; color:#64748B; font-weight:400; }
+.fbar { display:flex; gap:8px; margin-bottom:10px; }
+.fbar input { flex:1; min-width:0; border:1px solid #CFE4F5; border-radius:10px; padding:8px 12px;
+  font-size:14px; background:#fff; outline:none; }
+.fbar button { border:1px solid #CFE4F5; background:#fff; border-radius:10px; padding:8px 11px;
+  font-size:12px; font-weight:700; color:#0B6FA4; white-space:nowrap; }
+.fcard { background:#fff; border:1px solid var(--line); border-radius:14px; margin-bottom:9px;
+  overflow:hidden; box-shadow:0 2px 10px rgba(14,165,233,.06); }
+.fcard .fh { display:flex; align-items:center; gap:9px; padding:11px 13px; cursor:pointer;
+  border-left:5px solid var(--fc,#3B5BDB); }
+.fcard .fh .fno { font-size:12px; font-weight:900; color:#fff; background:var(--fc,#3B5BDB);
+  border-radius:6px; padding:2px 7px; flex:none; }
+.fcard .fh .fn { font-size:15px; font-weight:800; line-height:1.4; flex:1; min-width:0; }
+.fcard .fh .fc { font-size:11px; color:#64748B; flex:none; }
+.fcard .fh .fa { font-size:13px; color:#94A3B8; transition:transform .2s; }
+.fcard.open .fh .fa { transform:rotate(90deg); }
+.fcard .fb { display:none; padding:0 13px 13px; border-top:1px dashed #E2E8F0; }
+.fcard.open .fb { display:block; }
+.fsec { margin-top:10px; }
+.fsec .fl { font-size:11px; font-weight:800; color:#64748B; letter-spacing:.5px; margin-bottom:4px; }
+.fsec .ft { font-size:13.5px; line-height:1.65; color:#334155; margin:0 0 5px;
+  padding-left:10px; border-left:3px solid var(--fc,#3B5BDB); }
+.fsec.data .ft { border-left-color:#0CA678; background:#F0FDF9; padding:5px 8px; border-radius:0 5px 5px 0; }
+.fsec.risk .ft { border-left-color:#E03131; background:#FFF5F5; padding:5px 8px; border-radius:0 5px 5px 0; }
+.fgrp { margin-top:9px; }
+.fgrp .fg { font-size:12px; font-weight:800; color:#475569; margin-bottom:5px; }
+.fit { display:flex; gap:7px; padding:6px 0; border-bottom:1px solid #F1F5F9; font-size:13px; line-height:1.55; }
+.fit:last-child { border-bottom:0; }
+.fit b { flex:none; color:#0F172A; font-weight:800; min-width:72px; }
+.fit span { color:#475569; }
+.fit.star b { color:#B45309; }
+.fempty { text-align:center; color:#94A3B8; font-size:13px; padding:12px; }
+.lb { position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,.94); display:none;
+  flex-direction:column; align-items:center; justify-content:center; padding:12px; }
+.lb.show { display:flex; }
+.lb .lbtop { position:absolute; top:0; left:0; right:0; display:flex; align-items:center; gap:8px;
+  padding:10px 14px; color:#fff; font-size:13px; }
+.lb .lbtop b { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.lb .lbtop button { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3);
+  color:#fff; border-radius:8px; padding:5px 10px; font-size:12px; }
+.lb .lbimg { max-width:100%; max-height:calc(100vh - 96px); overflow:auto; -webkit-overflow-scrolling:touch; }
+.lb .lbimg img { display:block; width:100%; height:auto; }
+.lb .lbimg.z2 img { width:200%; max-width:none; }
+.lb .lbhint { position:absolute; bottom:14px; color:#CBD5E1; font-size:11px; text-align:center; }
+
 </style>
 </head>
 <body>
@@ -429,6 +478,108 @@ function renderHome(){
 }
 
 
+
+/* ===== 手机速查卡 + 页内灯箱 ===== */
+let FAST_DATA = {};
+const FAST_Q = {};
+const FAST_OPEN = {};
+function escF(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function ensureFast(k){
+  if(FAST_DATA[k] || FAST_DATA['__'+k]) return;
+  FAST_DATA['__'+k] = 1;
+  fetch('charts-fast/'+k+'.json', {cache:'no-store'})
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('fast '+r.status)))
+    .then(j => { FAST_DATA[k]=j; delete FAST_DATA['__'+k]; if(state.key===k) render(); })
+    .catch(() => { delete FAST_DATA['__'+k]; });
+}
+function fastList(d, q){
+  q = (q||'').trim().toLowerCase();
+  let out = '', hit = 0;
+  for(const s of d.sectors){
+    const all = [s.no, s.name, ...(s.logic||[]), ...(s.data||[]), ...(s.outlook||[]),
+                 ...(s.risk||[]), ...s.groups.map(g=>g.g),
+                 ...s.groups.flatMap(g=>g.items.map(it=>it.n+' '+it.d))].join(' ').toLowerCase();
+    if(q && !all.includes(q)) continue;
+    hit++;
+    const open = q ? true : !!FAST_OPEN[s.no];
+    const cnt = s.groups.reduce((a,g)=>a+g.items.length,0);
+    let body = '';
+    const sec = (cls, label, arr)=>{
+      const ls = (arr||[]).filter(Boolean);
+      if(!ls.length) return '';
+      return '<div class="fsec '+cls+'"><div class="fl">'+label+'</div>'+
+        ls.map(x=>'<p class="ft">'+escF(x)+'</p>').join('')+'</div>';
+    };
+    body += sec('','核心逻辑',s.logic);
+    body += sec('data','关键数据',s.data);
+    body += sec('','前景 / 推演',s.outlook);
+    body += sec('risk','风险点',s.risk);
+    if(s.link) body += '<div class="fsec"><div class="fl">板块关联</div><p class="ft">'+escF(s.link)+'</p></div>';
+    let ghtml = '';
+    for(const g of s.groups){
+      const its = q ? g.items.filter(it => (it.n+' '+it.d+' '+g.g).toLowerCase().includes(q)) : g.items;
+      if(!its.length) continue;
+      ghtml += '<div class="fgrp"><div class="fg">'+escF(g.g)+'</div>'+
+        its.map(it=>{
+          const star = /★★★★|重点推荐|首次买入|首次覆盖/.test(it.n+' '+it.d);
+          return '<div class="fit'+(star?' star':'')+'"><b>'+escF(it.n)+'</b><span>'+escF(it.d)+'</span></div>';
+        }).join('')+'</div>';
+    }
+    if(ghtml) body += '<div class="fsec"><div class="fl">全量个股 / 标的（'+cnt+' 项）</div>'+ghtml+'</div>';
+    out += '<div class="fcard'+(open?' open':'')+'" data-no="'+escF(s.no)+'" style="--fc:'+escF(s.color||'#3B5BDB')+'">'+
+      '<div class="fh"><span class="fno">'+escF(s.no)+'</span><span class="fn">'+escF(s.name)+'</span>'+
+      '<span class="fc">'+cnt+' 项</span><span class="fa">▶</span></div><div class="fb">'+body+'</div></div>';
+  }
+  return out || '<div class="fempty">没有匹配的板块或个股</div>';
+}
+function fastBlock(k){
+  const d = FAST_DATA[k];
+  if(!d) return '';
+  const q = FAST_Q[k] || '';
+  return '<div class="fastbox" id="fastcards"><div class="fhd"><span>⚡ 手机速查 · 按板块直接读</span>'+
+    '<small>原生文字 · 秒开不卡 · 全量个股</small></div>'+
+    '<div class="fbar"><input id="fsearch" type="search" placeholder="搜板块 / 个股名，如 中际旭创" value="'+escF(q)+'">'+
+    '<button id="ftoggle">全部展开</button></div><div id="flist">'+fastList(d,q)+'</div></div>';
+}
+function bindFast(){
+  const inp = $('fsearch');
+  if(inp){
+    inp.oninput = ()=>{ FAST_Q[state.key]=inp.value; const l=$('flist'); if(l) l.innerHTML=fastList(FAST_DATA[state.key],inp.value); };
+    const tg = $('ftoggle');
+    tg.onclick = ()=>{
+      const d = FAST_DATA[state.key]; if(!d) return;
+      const allOpen = d.sectors.every(s=>FAST_OPEN[s.no]);
+      d.sectors.forEach(s=>FAST_OPEN[s.no]=!allOpen);
+      tg.textContent = allOpen ? '全部展开' : '全部收起';
+      const l=$('flist'); if(l) l.innerHTML=fastList(d,FAST_Q[state.key]||'');
+    };
+    document.querySelectorAll('.fcard .fh').forEach(h=>h.onclick=()=>{
+      const c=h.parentElement, no=c.dataset.no;
+      c.classList.toggle('open'); FAST_OPEN[no]=c.classList.contains('open');
+    });
+  }
+  document.querySelectorAll('.ctitem a.pic').forEach(a=>a.onclick=e=>{
+    e.preventDefault(); openLB(a.href, a.querySelector('img').alt);
+  });
+}
+function openLB(src, name){
+  let lb = $('chartLB');
+  if(!lb){
+    lb = document.createElement('div'); lb.id='chartLB'; lb.className='lb';
+    lb.innerHTML = '<div class="lbtop"><b></b><button id="lbz">🔍 放大</button><button id="lbx">关闭</button></div>'+
+      '<div class="lbimg"><img></div><div class="lbhint">横屏查看更清晰 · 点「放大」可拖动看局部 · 数据可返回上方「⚡ 手机速查」直接读</div>';
+    document.body.appendChild(lb);
+    $('lbx').onclick = ()=>lb.classList.remove('show');
+    $('lbz').onclick = ()=>{ $('lbz').textContent = $('lbz').textContent.indexOf('放大')>=0 ? '缩小' : '🔍 放大'; lb.querySelector('.lbimg').classList.toggle('z2'); };
+    lb.onclick = e=>{ if(e.target===lb) lb.classList.remove('show'); };
+  }
+  lb.querySelector('.lbtop b').textContent = name || '信息图';
+  lb.querySelector('.lbimg img').src = src;
+  lb.querySelector('.lbimg').classList.remove('z2');
+  $('lbz').textContent = '🔍 放大';
+  lb.classList.add('show');
+}
+
 /* ===== 信息图（按日期嵌入龙龙版/详细版正文） ===== */
 let CHART_DATA = null;
 function chartsOf(k, kind){
@@ -444,7 +595,7 @@ function chartBlock(k, kind, anchor){
     <div class="cap"><span class="no ${isLL?'':'dt'}">${isLL?'速查 '+(i+1):'精读 '+(i+1)}</span><span>${c.name}</span></div>
   </div>`).join('');
   return `<div class="ctin"${anchor?' id="'+anchor+'"':''}>
-    <div class="cthd"><span class="ctbar"></span>${isLL?'🖼 本日龙龙版 · 速查信息图':'🖼 本日详细版 · 精读信息图'}<small>${list.length} 张 · 点击放大</small></div>
+    <div class="cthd"><span class="ctbar"></span>${isLL?'🖼 本日龙龙版 · 速查信息图':'🖼 本日详细版 · 精读信息图'}<small>${list.length} 张 · 全景总览（点开可放大）</small></div>
     <div class="ctgrid inbody">${items}</div>
   </div>`;
 }
@@ -457,6 +608,7 @@ function loadCharts(){
 
 function renderDay(){
   state.home = false;
+  ensureFast(state.key);
   const it = byKey(state.key);
   $('docTitle').textContent = fmtTitle(it);
   renderTabs();
@@ -469,6 +621,7 @@ function renderDay(){
     $('daybody').innerHTML = `<h1>🐲 ${it.key.replace(/-/g,'.')}（${it.wd}·${it.session}）· 龙龙版第 ${it.issue} 期</h1>
       <div class="hero"><div class="k">一句话</div><div class="v">${it.digest}</div></div>
       <p class="note">口径：全部数字为材料原文口径，未经一手核验；${it.src}。本页 3 分钟读完，详细分析见「🐉 详细版」。</p>
+      ${fastBlock(state.key)}
       ${chartBlock(state.key,'ll','llcharts')}
       ${it.quick ? it.quick : '<p class="note">当日文字版尚未写入，上方为配套速查信息图；详细分析见「🐉 详细版」。</p>'}`;
     document.querySelectorAll('.navchips button').forEach(b=>b.onclick=()=>{
@@ -489,6 +642,7 @@ function renderDay(){
     $('daybody').innerHTML = `<h1>🐉 ${it.key.replace(/-/g,'.')}（${it.wd}·${it.session}）· 详细版第 ${it.issue} 期</h1>
       <p class="note">${it.vols.length ? '五卷详细：板块事实卡 + 矩阵 A/B ｜ 真共识与分歧 ｜ 受益/承压/待信号 ｜ 噪音甄别与观察项 ｜ 框架局限。<br>' : ''}
       口径：全部数字为材料原文口径，未经一手核验；${it.src}。</p>
+      ${fastBlock(state.key)}
       ${chartBlock(state.key,'dt','dtcharts')}
       ${body || '<p class="note">当日文字版尚未写入，上方为配套精读信息图。</p>'}`;
     document.querySelectorAll('#daynav button').forEach(b=>b.onclick=()=>{
@@ -499,11 +653,13 @@ function renderDay(){
   const i = DAYS.findIndex(d=>d.key===state.key);
   $('prevBtn').disabled = i<=0;
   $('nextBtn').disabled = i>=DAYS.length-1;
+  bindFast();
   window.scrollTo({top:0});
 }
 
 function render(){ if(state.home) renderHome(); else renderDay(); judgeCard(); judgeDot(); }
 loadCharts();
+ensureFast(state.key);
 
 // 事件
 $('homeBtn').onclick = ()=>{ state.home=true; render(); };
