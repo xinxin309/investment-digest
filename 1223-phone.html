@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1223 手机竖版信息图</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-text-size-adjust:100%}
+body{background:#eef1f6;color:#1e293b;font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;padding:10px 10px 24px;word-break:keep-all;overflow-wrap:break-word}
+.mpage{background:#fff;border-radius:14px;padding:14px 13px 12px;margin:0 auto 12px;max-width:520px;box-shadow:0 2px 10px rgba(15,23,42,.07);display:flex;flex-direction:column}
+.mhead{border-bottom:3px solid #0d9488;padding-bottom:8px;margin-bottom:12px}
+.mhead h1{font-size:15.5px;color:#0f172a;line-height:1.4}
+.mhead .tag{display:inline-block;margin-top:5px;background:#ccfbf1;color:#0f766e;font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:999px}
+.mhead .sub{font-size:10.5px;color:#64748b;margin-top:5px}
+.cards{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:560px){.cards{grid-template-columns:1fr 1fr}}
+.mcard{background:#f8fafc;border:1px solid #e2e8f0;border-top:3px solid #0d9488;border-radius:10px;padding:10px 11px}
+.mcard-h{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.mno{color:#fff;font-size:10.5px;width:17px;height:17px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 auto}
+.mcard-h h3{font-size:12.8px;color:#0f172a;line-height:1.35}
+.mtone{font-size:11px;color:#0f766e;font-weight:700;margin-bottom:5px}
+.mbody{font-size:11.2px;color:#334155;line-height:1.55}
+.mstk{margin-top:7px;padding-top:6px;border-top:1px dashed #cbd5e1}
+.mstk-t{font-size:10px;color:#94a3b8;display:block;margin-bottom:4px}
+.scs{display:flex;flex-wrap:wrap;gap:4px}
+.sc{font-size:10.5px;color:#0f172a;background:#fff;border:1px solid #e2e8f0;border-radius:5px;padding:1px 6px;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
+.bd{font-style:normal;font-size:9px;background:#0d9488;color:#fff;border-radius:3px;padding:0 2px;line-height:1.35}
+.mrisk{margin-top:6px;background:#fef2f2;border-left:3px solid #dc2626;border-radius:4px;padding:5px 7px;font-size:10.5px;color:#991b1b;line-height:1.5}
+.legend{font-size:9.8px;color:#94a3b8;margin-top:9px;border-top:1px dashed #cbd5e1;padding-top:6px;line-height:1.5}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.kpi{background:#f8fafc;border:1px solid #e2e8f0;border-top:3px solid #0d9488;border-radius:8px;padding:9px 10px}
+.kpi-l{font-size:10.2px;color:#64748b;line-height:1.35;min-height:26px}
+.kpi-v{font-size:17px;font-weight:800;margin:3px 0 2px;letter-spacing:-.5px}
+.kpi-n{font-size:9.8px;color:#64748b;line-height:1.4}
+.bar{margin-bottom:9px}
+.bar-l{display:flex;justify-content:space-between;font-size:10.5px;color:#334155;margin-bottom:3px;gap:8px}
+.bar-l strong{white-space:nowrap}
+.bar-bg{background:#e2e8f0;height:10px;border-radius:5px;overflow:hidden}
+.bar-f{height:100%;border-radius:5px}
+.h3s{font-size:12px;color:#0f172a;margin:2px 0 8px;padding-left:8px;border-left:3px solid #0d9488}
+table.rng{width:100%;border-collapse:collapse;font-size:10.6px}
+table.rng th{background:#0f172a;color:#fff;padding:6px;text-align:left;font-weight:600;white-space:nowrap}
+table.rng td{padding:6px;border-bottom:1px solid #eef2f7;vertical-align:top}
+.r-name{font-weight:700;white-space:nowrap}
+.r-mid{color:#0f766e;font-weight:600}
+.r-risk{color:#991b1b}
+.step{border:1px solid #99f6e4;border-radius:9px;padding:9px 10px}
+.step h4{font-size:11.8px;color:#115e59;margin-bottom:3px}
+.step p{font-size:10.8px;color:#334155;line-height:1.5}
+.down{text-align:center;color:#0d9488;font-size:17px;font-weight:800;line-height:1.25;margin:2px 0}
+.chain{margin-bottom:14px}
+.chain-t{font-size:11.5px;color:#0f172a;font-weight:700;margin-bottom:7px;background:#f0fdfa;border-radius:6px;padding:6px 9px}
+.r3{background:#fef2f2;border-left:3px solid #dc2626;border-radius:5px;padding:7px 9px;margin-bottom:7px}
+.r3 b{display:block;font-size:11px;color:#991b1b;margin-bottom:2px}
+.r3 span{font-size:10.6px;color:#7f1d1d;line-height:1.5}
+.mfoot{border-top:1px dashed #cbd5e1;padding-top:7px;margin-top:10px;font-size:9.5px;color:#94a3b8;line-height:1.55;display:flex;flex-direction:column;gap:2px}
+@media print{body{background:#fff;padding:0}.mpage{box-shadow:none;border-radius:0;max-width:none;margin:0;page-break-after:always}}
+</style></head><body>
+
+<!-- 第 1 屏：主线卡 -->
+<div class="mpage">
+  <div class="mhead">
+    <h1>2026.12.23 收盘后 · 十板块主线速查</h1>
+    <span class="tag">十板块 · 10 大板块 · 201 项个股/方向</span>
+    <div class="sub">主线从算力切向应用，设备与超节点撑住硬件景气；商业航天回收闭环同日落地，创新药靠出海 BD 兑现；2027 大盘前低后高，1 月做红利、Q3 转进攻。</div>
+  </div>
+  <div class="cards">
+  <div class="mcard" style="border-top-color:#2563eb">
+    <div class="mcard-h"><span class="mno" style="background:#2563eb">1</span><h3>半导体设备与超节点</h3></div>
+    <p class="mtone">硬件景气没结束，估值还在低位。</p>
+    <p class="mbody">光刻机占前道设备投资超 20%；2025 全球半导体 7956 亿美元（+26.2%）；国产单卡受限转向超节点，昇腾 960、阿里 3.2T NPO 拉动交换芯片与 FAU。</p>
+    <div class="mstk"><span class="mstk-t">代表股</span><div class="scs"><span class='sc'>张江高科<i class='bd'>交</i></span><span class='sc'>紫光股份</span><span class='sc'>恒为科技</span><span class='sc'>鹏鼎控股</span><span class='sc'>天孚通信</span><span class='sc'>移远通信</span></div></div>
+    <div class="mrisk"><b>风险：</b>出口管制升级；2028 年海外资本开支下滑预期；产能爬坡与汇率吃掉毛利。</div>
+  </div>
+  <div class="mcard" style="border-top-color:#7c3aed">
+    <div class="mcard-h"><span class="mno" style="background:#7c3aed">2</span><h3>应用接棒算力</h3></div>
+    <p class="mtone">模型只占真实应用的三分之一。</p>
+    <p class="mbody">云厂与模型商年投约 1 万亿美元，全球 AI 收入仅 1500-2500 亿美元；OpenRouter 周 token 破 300 万亿；计算机机构持仓仅 4%-5%。</p>
+    <div class="mstk"><span class="mstk-t">代表股</span><div class="scs"><span class='sc'>深信服<i class='bd'>首</i></span><span class='sc'>金山办公</span><span class='sc'>汉朔科技</span><span class='sc'>中控技术</span><span class='sc'>万兴科技</span></div></div>
+    <div class="mrisk"><b>风险：</b>投入收入 1:5 错配不收敛；算力租赁商信用风险；预训练数据瓶颈与反蒸馏限制。</div>
+  </div>
+  <div class="mcard" style="border-top-color:#059669">
+    <div class="mcard-h"><span class="mno" style="background:#059669">3</span><h3>机器人：真机数据卡点</h3></div>
+    <p class="mtone">瓶颈不在芯片，在数据与零部件产能。</p>
+    <p class="mbody">2025 出货 1.6 万台→2026 约 6 万台，中国占上半年整机 97%；有效数据 10-100 万小时，距千万至亿级需求差 10-100 倍；板块 PE 约 26 倍。</p>
+    <div class="mstk"><span class="mstk-t">代表股</span><div class="scs"><span class='sc'>领益智造<i class='bd'>交</i></span><span class='sc'>恒立液压</span><span class='sc'>科大讯飞</span><span class='sc'>德马科技</span><span class='sc'>德尔股份</span><span class='sc'>金马游乐</span></div></div>
+    <div class="mrisk"><b>风险：</b>大小脑路线未收敛；真机数据成本难摊薄；美 232 调查与欧盟 AI 法案收紧。</div>
+  </div>
+  <div class="mcard" style="border-top-color:#0891b2">
+    <div class="mcard-h"><span class="mno" style="background:#0891b2">4</span><h3>商业航天回收闭环</h3></div>
+    <p class="mtone">回收与成本拐点同一天落地。</p>
+    <p class="mbody">星舰首次同任务两级完整回收、第 16 飞释放 24 颗星链；长征十号乙网系回收首飞、运力≥16 吨，全球第二个掌握大运力回收、首个网系回收。</p>
+    <div class="mstk"><span class="mstk-t">代表股</span><div class="scs"><span class='sc'>再升科技<i class='bd'>交</i></span><span class='sc'>上工申贝</span></div></div>
+    <div class="mrisk"><b>风险：</b>国内入轨回收商用验证未完成；发射节奏受审批与订单约束后移。</div>
+  </div>
+  <div class="mcard" style="border-top-color:#dc2626">
+    <div class="mcard-h"><span class="mno" style="background:#dc2626">5</span><h3>创新药出海 BD</h3></div>
+    <p class="mtone">腾笼换鸟，等的是 BD 首付款。</p>
+    <p class="mbody">医保结余 6000 亿、结余率 23%，国谈成功率 86%、平均降价超 60%；2028-29 专利悬崖倒逼并购；2027 超半数港股 Biotech 扭亏。</p>
+    <div class="mstk"><span class="mstk-t">代表股</span><div class="scs"><span class='sc'>凯莱英<i class='bd'>交</i></span><span class='sc'>康方生物</span><span class='sc'>科伦博泰</span><span class='sc'>翰森制药</span><span class='sc'>南微医学</span></div></div>
+    <div class="mrisk"><b>风险：</b>医保降价超预期；公众利益导向压制估值上限；BD 与临床进度不及预期。</div>
+  </div>
+  <div class="mcard" style="border-top-color:#ea580c">
+    <div class="mcard-h"><span class="mno" style="background:#ea580c">6</span><h3>消费定价权转向渠道</h3></div>
+    <p class="mtone">2027 不利纯品牌，有利强渠道。</p>
+    <p class="mbody">奶价 11 月确立上涨、已连涨 4 个月；食饮股息率 3.82% 高于银行与海外龙头 2.58%；茅台批价稳于 1700 元；外需好于内需、线下好于线上。</p>
+    <div class="mstk"><span class="mstk-t">代表股</span><div class="scs"><span class='sc'>伊利</span><span class='sc'>五粮液</span><span class='sc'>顺鑫农业<i class='bd'>交</i></span><span class='sc'>朗姿股份</span><span class='sc'>安克创新</span><span class='sc'>老铺黄金</span></div></div>
+    <div class="mrisk"><b>风险：</b>中产压力致一线社零放缓；国补退坡；品牌溢价被渠道与白牌侵蚀。</div>
+  </div>
+  <div class="mcard" style="border-top-color:#ca8a04">
+    <div class="mcard-h"><span class="mno" style="background:#ca8a04">7</span><h3>小金属缺口与 PLA 涨价</h3></div>
+    <p class="mtone">小金属讲供给，价格由制度定。</p>
+    <p class="mbody">钼明年供给降近 3%、需求增 6%-7%；稀土部分元素内外价差 200 倍；铜明年增量 50 万吨且库存高；PLA 实产 30 万吨 vs 名义 80 万吨。</p>
+    <div class="mstk"><span class="mstk-t">代表股</span><div class="scs"><span class='sc'>金钼股份</span><span class='sc'>中国稀土</span><span class='sc'>金力永磁</span><span class='sc'>锡业股份</span><span class='sc'>国城矿业</span><span class='sc'>松井股份</span></div></div>
+    <div class="mrisk"><b>风险：</b>美元走强压制金属；铜 6-12 个月二次下杀；多晶硅限产不落地、PLA 需求持续性待察。</div>
+  </div></div>
+  <div class="legend">首=首次覆盖｜交=交流/重点主体｜四星=材料重点标｜十板块全景见详细版，逐条锚点与证伪点均在详细版</div>
+  <div class="mfoot"><span>数据与观点均整理自 1223 产业研究汇编，仅作信息梳理，不构成投资建议</span><span>截图保存或打印为 A4 竖版，可直接分发</span></div>
+</div>
+
+<!-- 第 2 屏：KPI 与区间表 -->
+<div class="mpage">
+  <div class="mhead">
+    <h1>四个关键数字 · 2027 价格中枢</h1>
+    <span class="tag">量价与估值抓手</span>
+    <div class="sub">中枢取自原材料判断，区间为对方给出的保守至中性口径</div>
+  </div>
+  <div class="kgrid"><div class="kpi" style="border-top-color:#2563eb"><div class="kpi-l">ASML 2027 年 DUV 产能</div><div class="kpi-v" style="color:#2563eb">+30%</div><div class="kpi-n">MATCH 法案投票不立即改变运营</div></div><div class="kpi" style="border-top-color:#6d28d9"><div class="kpi-l">海外 CSP 2027 年开支</div><div class="kpi-v" style="color:#6d28d9">破 1.5 万亿$</div><div class="kpi-n">AI 硬件估值仍处近三年低位</div></div><div class="kpi" style="border-top-color:#0d9488"><div class="kpi-l">2026 全球人形机器人出货</div><div class="kpi-v" style="color:#0d9488">约 6 万台</div><div class="kpi-n">2025 年为 1.6 万台</div></div><div class="kpi" style="border-top-color:#b91c1c"><div class="kpi-l">2027 港股 Biotech 扭亏</div><div class="kpi-v" style="color:#b91c1c">超半数</div><div class="kpi-n">2025 年仅 6 家</div></div></div>
+  <div class="h3s">量级与幅度对照</div>
+  <div class="bar"><div class="bar-l"><span>中国占上半年人形整机出货</span><strong>97%</strong></div><div class="bar-bg"><div class="bar-f" style="width:97%;background:#059669"></div></div></div><div class="bar"><div class="bar-l"><span>2025 全球半导体销售额增速</span><strong>+26.2%</strong></div><div class="bar-bg"><div class="bar-f" style="width:26%;background:#2563eb"></div></div></div><div class="bar"><div class="bar-l"><span>黄金年内跌幅</span><strong>近 20%</strong></div><div class="bar-bg"><div class="bar-f" style="width:20%;background:#ca8a04"></div></div></div><div class="bar"><div class="bar-l"><span>PLA 实产 / 名义产能</span><strong>30 万 / 80 万吨</strong></div><div class="bar-bg"><div class="bar-f" style="width:38%;background:#ea580c"></div></div></div>
+  <div class="h3s" style="margin-top:12px">2027 中枢与风险提示</div>
+  <table class="rng">
+    <thead><tr><th>指标 / 品种</th><th>当前</th><th>预期 / 区间</th><th>风险</th></tr></thead>
+    <tbody><tr><td class='r-name'>螺纹钢</td><td>—</td><td class='r-mid'>2800-3300 元/吨</td><td class='r-risk'>钢材无弹性</td></tr><tr><td class='r-name'>铁矿石</td><td>—</td><td class='r-mid'>75-100 美元/吨</td><td class='r-risk'>西芒杜增量占 50%</td></tr><tr><td class='r-name'>铜</td><td>近月挤空、远月承压</td><td class='r-mid'>9 万震荡</td><td class='r-risk'>6-12 月不追高</td></tr><tr><td class='r-name'>钼</td><td>5400 元/吨度</td><td class='r-mid'>7000-8000 元/吨度</td><td class='r-risk'>大矿 2029 年后释放</td></tr><tr><td class='r-name'>中债 10 年</td><td>近 1.4%</td><td class='r-mid'>1.45%-1.65%</td><td class='r-risk'>降息则看 1.35%-1.75%</td></tr></tbody>
+  </table>
+  <div class="mfoot"><span>数据与观点均整理自 1223 产业研究汇编，仅作信息梳理，不构成投资建议</span><span>截图保存或打印为 A4 竖版，可直接分发</span></div>
+</div>
+
+<!-- 第 3 屏：纵向传导链 + 总风控 -->
+<div class="mpage">
+  <div class="mhead">
+    <h1>两条传导链 · 三处总风控</h1>
+    <span class="tag">顺着链子看，别只看结论</span>
+    <div class="sub">上链讲商业航天回收如何走到上游材料，下链讲 AI 主线为何从算力切到应用</div>
+  </div>
+  <div class="chain"><div class="chain-t">链一：回收闭环 → 上游材料</div><div class="step" style="background:#f0fdfa;border-color:#99f6e4"><h4>回收闭环落地</h4><p>星舰同任务两级回收、长征十号乙网系首飞，运力≥16 吨，全球第二个掌握大运力回收。</p></div><div class="down">↓</div><div class="step" style="background:#dcfce7;border-color:#86efac"><h4>发射成本下降</h4><p>复用摊薄单公斤入轨成本，《重复使用运载火箭标准体系 1.0 版》同步发布。</p></div><div class="down">↓</div><div class="step" style="background:#f0fdfa;border-color:#99f6e4"><h4>发射频次上行</h4><p>低轨星座组网加速，星舰第 16 飞单次释放 24 颗星链。</p></div><div class="down">↓</div><div class="step" style="background:#dcfce7;border-color:#86efac"><h4>上游材料先受益</h4><p>高硅氧纤维、超声波焊接等环节受量增+迭代加速双拉动，但量产订单未进报表。</p></div></div>
+  <div class="chain"><div class="chain-t">链二：投入收入错配 → 应用占优</div><div class="step" style="background:#fee2e2;border-color:#fca5a5"><h4>投入远超收入</h4><p>云厂与模型商年投约 1 万亿美元，全球 AI 收入仅 1500-2500 亿美元。</p></div><div class="down">↓</div><div class="step" style="background:#fef3c7;border-color:#fcd34d"><h4>资金转向可兑现</h4><p>从算力硬件切向能进报表的软件与工作流，模型只占真实应用 1/3-2/5。</p></div><div class="down">↓</div><div class="step" style="background:#f0fdfa;border-color:#99f6e4"><h4>低持仓提供空间</h4><p>计算机机构持仓仅 4%-5%，2025H2 业绩拐点将至。</p></div><div class="down">↓</div><div class="step" style="background:#dcfce7;border-color:#86efac"><h4>2027 应用占优</h4><p>硬件 3 年→软件 3 年→商业模式 3 年，应用与传媒相对算力占优。</p></div></div>
+  <div class="h3s">底部总风控</div>
+  <div class='r3'><b>投入与收入错配</b><span>AI 年投入约 1 万亿美元对全球收入 1500-2500 亿美元，1:5 若长期不收敛，硬件先承压。</span></div><div class='r3'><b>美股科技见顶</b><span>两个 9 个月定理：大型云厂 FCF PE 近百倍、2030 年年折旧 6300 亿；三尾部风险为加速折旧、表外并表、私募信贷违约。</span></div><div class='r3'><b>出口管制升级</b><span>美众议院法案与 2027 年国防采购禁令，先进制程扩产与存量设备维保双受阻。</span></div>
+  <div class="mfoot"><span>数据与观点均整理自 1223 产业研究汇编，仅作信息梳理，不构成投资建议</span><span>截图保存或打印为 A4 竖版，可直接分发</span></div>
+</div>
+</body></html>
