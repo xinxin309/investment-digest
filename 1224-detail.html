@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1224 详细版</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f6f7fb;color:#1e293b;font-family:"Microsoft YaHei","PingFang SC",sans-serif;line-height:1.7;padding:22px}
+.wrap{max-width:1000px;margin:0 auto}
+.top{background:#fff;border-radius:14px;padding:22px 24px;box-shadow:0 2px 12px rgba(15,23,42,.06);border-left:5px solid #0d9488;margin-bottom:18px}
+.top .k{font-size:12px;color:#0d9488;font-weight:700;letter-spacing:1px}
+.top h1{font-size:21px;margin:4px 0 6px}
+.top .meta{font-size:12px;color:#64748b}
+.top .digest{margin-top:12px;font-size:13.5px;background:#f0fdfa;border-radius:8px;padding:10px 12px;color:#115e59}
+.top .tags{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{background:#e6fffb;color:#0f766e;font-size:11.5px;padding:3px 10px;border-radius:999px}
+.topbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#0f766e;background:#f0fdfa;border:1px solid #99f6e4;border-radius:8px;padding:7px 12px;text-decoration:none}
+.btn:hover{background:#ccfbf1}
+.btn.ghost{color:#475569;background:#f1f5f9;border-color:#e2e8f0}
+h2.blk{font-size:15px;color:#0f172a;margin:22px 0 10px;padding-left:10px;border-left:4px solid #0d9488}
+.tablewrap{background:#fff;border-radius:12px;overflow:auto;box-shadow:0 2px 12px rgba(15,23,42,.06)}
+table.center{width:100%;border-collapse:collapse;font-size:12.5px;min-width:820px}
+table.center th{background:#0f172a;color:#fff;font-weight:600;padding:9px 12px;text-align:left;white-space:nowrap;word-break:keep-all}
+table.center td{padding:8px 12px;border-bottom:1px solid #eef2f7;vertical-align:top;word-break:keep-all;overflow-wrap:break-word}
+table.center tr:last-child td{border-bottom:0}
+table.center tr:nth-child(even) td{background:#fafcfe}
+.c-cat{color:#64748b;white-space:nowrap}
+.c-name{font-weight:600;white-space:nowrap}
+.c-mid{color:#0f766e;font-weight:600}
+.sec{background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 2px 12px rgba(15,23,42,.06);margin-bottom:16px}
+.sec-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:2px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px}
+.sec-no{background:#0d9488;color:#fff;font-size:12px;width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 auto;transform:translateY(2px)}
+.sec-h h3{font-size:16px}
+.sec-tone{flex:1 1 100%;font-size:12.5px;color:#0f766e;font-weight:600;margin-top:2px}
+.tri{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tri-col{display:flex;flex-direction:column;gap:12px}
+.tri-box{border-radius:10px;padding:12px 14px}
+.tri-box h4{font-size:12.5px;margin-bottom:6px;letter-spacing:.5px}
+.tri-box p{font-size:12.8px;color:#334155}
+.supply{background:#f8fafc;border:1px solid #e2e8f0}
+.supply h4{color:#0f172a}
+.supply p{margin-bottom:8px}
+.supply p:last-child{margin-bottom:0}
+.supply p.xf{border-left:3px solid #0d9488;background:#f0fdfa;border-radius:0 6px 6px 0;padding:6px 10px;font-weight:600;color:#115e59}
+.turn{background:#f0fdfa;border:1px solid #99f6e4}
+.turn h4{color:#0f766e}
+.falsify{background:#fff7ed;border:1px solid #fed7aa}
+.falsify h4{color:#c2410c}
+.stk{margin-top:12px;border-top:1px dashed #cbd5e1;padding-top:10px}
+.stk-t{font-size:12.5px;font-weight:700;color:#0f172a;margin-bottom:8px}
+.stk-sub{font-weight:400;color:#94a3b8;font-size:11.5px;margin-left:6px}
+.stk-table{width:100%;border-collapse:collapse;font-size:12.3px}
+.stk-table th{text-align:left;background:#f1f5f9;color:#475569;font-weight:600;padding:6px 10px;white-space:nowrap;word-break:keep-all}
+.stk-table td{padding:6px 10px;border-bottom:1px solid #eef2f7;vertical-align:top;word-break:keep-all}
+.k-name{font-weight:600;white-space:nowrap}
+.k-tag span{display:inline-block;background:#e6fffb;color:#0f766e;font-size:11px;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.k-empty{color:#94a3b8}
+.others{margin-top:8px}
+.others-t{font-size:11.5px;color:#94a3b8;margin-bottom:5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11.5px;color:#475569;background:#f1f5f9;border-radius:6px;padding:2px 8px}
+.foot{text-align:center;font-size:11px;color:#94a3b8;padding:18px 0 4px}
+@media (max-width:760px){.tri{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="top">
+  <div class="k">详细版 · 2026-12-24</div>
+  <h1>九板块：供需与预期差 / 关键拐点 / 证伪点</h1>
+  <div class="meta">周四 · 收盘后 · 研报材料 5 篇 + 调研纪要 26 篇（pdf_577–pdf_602）+ 研报信息图 3 页</div>
+  <div class="digest">增量不在算力总量，而在三处已被收入验证的副产物：网安现金流、真机数据缺口、涨价链换手；风险同时从需求表搬到资产负债表。</div>
+  <div class="tags"><span class="tag">安全已收钱</span><span class="tag">机器人卡在数据</span><span class="tag">资产负债表见顶</span></div>
+  <div class="topbar">
+    <a class="btn" href="1224-phone.html" target="_blank">查看竖版图 / PDF ↗</a>
+    <a class="btn ghost" href="1224-longlong.html" target="_blank">切到龙龙版速查 ↗</a>
+  </div>
+</div>
+
+<h2 class="blk">一、宏观 / 估值 / 2027 价格中枢</h2>
+<div class="tablewrap">
+<table class="center">
+<thead><tr><th>类别</th><th>品种 / 指标</th><th>当前水平</th><th>2027 中枢 / 区间</th><th>备注</th></tr></thead>
+<tbody><tr><td class='c-cat'>宏观</td><td class='c-name'>美元指数</td><td>2027Q1 或摸 108-110</td><td class='c-mid'>先强后弱，Q2 后回落</td><td>欧日货币偏弱+联储加息预期</td></tr><tr><td class='c-cat'>宏观</td><td class='c-name'>10Y 美债</td><td>4.8-5.0%</td><td class='c-mid'>回落至 4.0-4.2%</td><td>分治政府抑制财政扩张</td></tr><tr><td class='c-cat'>宏观</td><td class='c-name'>中债 30 年</td><td>—</td><td class='c-mid'>下探 1.80%</td><td>确定性最高的一条</td></tr><tr><td class='c-cat'>宏观</td><td class='c-name'>黄金</td><td>—</td><td class='c-mid'>3500-4000 震荡（最坏 3100）</td><td>3500 美元下左侧配置</td></tr><tr><td class='c-cat'>宏观</td><td class='c-name'>原油</td><td>—</td><td class='c-mid'>中枢回落至 80-85 美元</td><td>—</td></tr><tr><td class='c-cat'>价格中枢</td><td class='c-name'>碳酸锂</td><td>—</td><td class='c-mid'>7-13 万元/吨</td><td>2027 过剩约 10.7 万吨</td></tr><tr><td class='c-cat'>价格中枢</td><td class='c-name'>沪铝</td><td>—</td><td class='c-mid'>17800-20500 元/吨</td><td>2027 全球过剩 152 万吨</td></tr><tr><td class='c-cat'>价格中枢</td><td class='c-name'>多晶硅</td><td>—</td><td class='c-mid'>2.8-4.5 万元/吨</td><td>成本筑底</td></tr><tr><td class='c-cat'>价格中枢</td><td class='c-name'>工业硅</td><td>—</td><td class='c-mid'>8000-9500 元/吨</td><td>成本筑底</td></tr><tr><td class='c-cat'>价格中枢</td><td class='c-name'>动力煤 5500 大卡</td><td>均价 860-870 元/吨</td><td class='c-mid'>均价约 860（区间 800-1100）</td><td>山西前 11 月 -16.4%</td></tr><tr><td class='c-cat'>估值</td><td class='c-name'>恒生科技 PE</td><td>13 倍（5 年 10% 分位）</td><td class='c-mid'>比美股便宜约 1/3</td><td>3500 点下空间≤10%</td></tr><tr><td class='c-cat'>估值</td><td class='c-name'>恒指 PE</td><td>10 倍</td><td class='c-mid'>—</td><td>被 5% 以上美债压制</td></tr><tr><td class='c-cat'>估值</td><td class='c-name'>中证军工 PE</td><td>不到 50 倍</td><td class='c-mid'>近十年 4% 分位</td><td>低估值+低配置</td></tr><tr><td class='c-cat'>估值</td><td class='c-name'>百普赛斯 PE</td><td>—</td><td class='c-mid'>2026-28 为 65/47/36 倍</td><td>净利 2.19/3.06/3.93 亿</td></tr><tr><td class='c-cat'>估值</td><td class='c-name'>白电龙头股息率</td><td>超 4%</td><td class='c-mid'>—</td><td>家电年内跑赢沪深 300 约 7.8pct</td></tr></tbody>
+</table>
+</div>
+
+<h2 class="blk">二、九板块逐一写透</h2>
+
+    <article class="sec">
+      <div class="sec-h"><span class="sec-no">一</span><h3>AI 算力硬件 / 半导体 / 前沿模型</h3>
+        <p class="sec-tone">需求侧没有砍单，风险已经换到资产负债表与出口管制。</p></div>
+      <div class="tri">
+        <div class="tri-box supply"><h4>供需与预期差</h4><p>订单锁死：2027 年订单已锁价带违约金、无砍单，两家客户上修 2027H2 的 NPO 需求，H2 起 NPO/CPO/2.4T 逐季上量至 2029 年。</p><p class='xf'>预期差在融资：2027 年开支超 1.6 万亿、发债 9400 亿为峰值，融资转向约 5 年期硬件，景气与信用分叉。</p></div>
+        <div class="tri-col">
+          <div class="tri-box turn"><h4>关键拐点</h4><p>2027H2 NPO/CPO 起量带来毛利结构上移；2028 年云厂 FCF 转正、发债依赖下降；331:0 法案是否被否决，决定国产扩产与存量维保的生死。</p></div>
+          <div class="tri-box falsify"><h4>证伪点</h4><p>订单锁定被客户下修到「已下达」部分本身；甲骨文 CDS 约 300BP 继续走阔，说明融资成本开始反噬资本开支；国产替代份额上升但总量下滑，份额叙事无法对冲收入。</p></div>
+        </div>
+      </div>
+      <div class="stk">
+        <div class="stk-t">本板块标的 <span class="stk-sub">重点标附标签与锚点，其余仅列名称</span></div>
+        <table class="stk-table"><thead><tr><th>名称</th><th>标签</th><th>锚点</th></tr></thead><tbody><tr><td class='k-name'>中际旭创</td><td class='k-tag'><span>交流主体</span></td><td>年内新低，但 2027 年订单已下单锁价、无恶性竞争；1.6T 与 NPO/CPO 毛利更好；材料未给评级与 PE</td></tr><tr><td class='k-name'>爱丽家居</td><td class='k-tag'><span>并购</span></td><td>拟 5.997 亿元收购存储测试设备商欧康诺 92.27% 股权</td></tr><tr><td class='k-name'>英集芯</td><td class='k-tag'><span>并购</span></td><td>拟 6.48 亿元取得亿芯源半导体控股权</td></tr><tr><td class='k-name'>华虹宏力</td><td class='k-tag'><span>增资</span></td><td>拟以 75.01 亿元募集资金增资</td></tr><tr><td class='k-name'>斯迪克</td><td class='k-tag'><span>扩产</span></td><td>拟增资 10 亿元投磁存储介质与高端 MLCC 离型膜</td></tr></tbody></table>
+        <div class='others'><div class='others-t'>其余提及标的（仅列名称）</div><div class='chips'><span class='chip'>瑞可达</span><span class='chip'>电科思仪</span><span class='chip'>大全能源</span><span class='chip'>华大九天</span><span class='chip'>概伦电子</span><span class='chip'>广立微</span><span class='chip'>顺灏股份</span><span class='chip'>世运电路</span></div></div>
+      </div>
+    </article>
+    <article class="sec">
+      <div class="sec-h"><span class="sec-no">二</span><h3>网络安全 / 抗量子密码（PQC）/ 数字信任</h3>
+        <p class="sec-tone">这是全场唯一已经收到钱的 AI 副作用。</p></div>
+      <div class="tri">
+        <div class="tri-box supply"><h4>供需与预期差</h4><p>需求已进报表：天融信 AI 安全 1.88 亿、奇安信订单 +223%、亚信安全 5900 万；海外求助量达此前 3-5 倍。</p><p class='xf'>预期差在时点：PQC 被倒逼提前至 2027 年，国内国标未发，存量客户先转 3-5 年迁移订单，单家城商行改造约 1000-2000 万元。</p></div>
+        <div class="tri-col">
+          <div class="tri-box turn"><h4>关键拐点</h4><p>正式国标发布与首批招标落地；2027 年收入修复与利润率改善共振；黑五已有约 20% 购买决策受 AI 影响、0.5% 交易由代理闭环，支付侧后量子签名成为刚需入口。</p></div>
+          <div class="tri-box falsify"><h4>证伪点</h4><p>AI 安全收入属存量安全预算的升级替换，而非新增预算（材料未拆结构）；企业 AI 数据入模率仅约 1%、治理护栏不足，需求可能停留在合规采购；午后走强本身不是需求证据。</p></div>
+        </div>
+      </div>
+      <div class="stk">
+        <div class="stk-t">本板块标的 <span class="stk-sub">重点标附标签与锚点，其余仅列名称</span></div>
+        <table class="stk-table"><thead><tr><th>名称</th><th>标签</th><th>锚点</th></tr></thead><tbody><tr><td class='k-name'>格尔软件</td><td class='k-tag'><span>交流主体</span></td><td>客户覆盖 200+ 商行、2018 年即布局 PQC、已发金融全栈迁移方案，明年目标收入与盈利恢复</td></tr><tr><td class='k-name'>芯海科技</td><td class='k-tag'><span>四星</span></td><td>E251x 搭载 PQC 引擎通过 NIST CAVP 验证，EC 芯片硬件级防篡改</td></tr><tr><td class='k-name'>天融信</td><td class='k-tag'><span>已兑现</span></td><td>前三季度 AI 安全收入 1.88 亿元</td></tr><tr><td class='k-name'>奇安信</td><td class='k-tag'><span>已兑现</span></td><td>AI 安全订单超 5000 万元、同比 +223%</td></tr><tr><td class='k-name'>亚信安全</td><td class='k-tag'><span>已兑现</span></td><td>AI 安全收入超 5900 万元</td></tr></tbody></table>
+        <div class='others'><div class='others-t'>其余提及标的（仅列名称）</div><div class='chips'><span class='chip'>绿盟科技</span><span class='chip'>安恒信息</span><span class='chip'>山石网科</span><span class='chip'>太极股份</span><span class='chip'>海能达</span><span class='chip'>二六三</span></div></div>
+      </div>
+    </article>
+    <article class="sec">
+      <div class="sec-h"><span class="sec-no">三</span><h3>人形机器人与具身智能</h3>
+        <p class="sec-tone">瓶颈从模型移到了真机数据，先赚钱的是卖数据的。</p></div>
+      <div class="tri">
+        <div class="tri-box supply"><h4>供需与预期差</h4><p>量产看排产：特斯拉 P 样已启动、年底周产近 2500 台，2027H1 望 4000-5000 台；真机遥操良率不足 50%、需 137 万套设备。</p><p class='xf'>预期差在数据：模型泛化反而放大数据缺口，成本优势排在数据之后。</p></div>
+        <div class="tri-col">
+          <div class="tri-box turn"><h4>关键拐点</h4><p>B 端经济性拐点是日均 16 小时且效率达人工 70%；特斯拉链沿用汽车 Tier 总成、OpenAI 链近似苹果模式不锁死 BOM，二线代工有超车窗口；轻量化是确定性最高的第二曲线（整机 60kg，国内镁用量仅 2-6kg，单机 ASP 有望提到 3000-5000 元，外覆盖件百万台对应百亿市场）。</p></div>
+          <div class="tri-box falsify"><h4>证伪点</h4><p>真机遥操良率长期停在 50% 以下，采集成本无法摊薄；供应链自有规划与车企指引的差额未收敛；本体批量良率与定点份额不及预期。</p></div>
+        </div>
+      </div>
+      <div class="stk">
+        <div class="stk-t">本板块标的 <span class="stk-sub">重点标附标签与锚点，其余仅列名称</span></div>
+        <table class="stk-table"><thead><tr><th>名称</th><th>标签</th><th>锚点</th></tr></thead><tbody><tr><td class='k-name'>模塑科技</td><td class='k-tag'><span>四星</span></td><td>2026-28 净利预期 6.1/7.4/9.6 亿元；汽车保险杠龙头，外覆盖件已获国内订单</td></tr><tr><td class='k-name'>中广天择</td><td class='k-tag'><span>四星</span></td><td>数智中心提供物理 AI 真实多模态数据采集与标注</td></tr><tr><td class='k-name'>恒帅股份</td><td class='k-tag'><span>特斯拉链</span></td><td>灵巧手空心杯电机配套，一双手 1-2 万元</td></tr><tr><td class='k-name'>绿的谐波</td><td class='k-tag'><span>零部件</span></td><td>谐波减速器，单台价值近 2 万元</td></tr><tr><td class='k-name'>锋龙股份</td><td class='k-tag'><span>本体代工</span></td><td>优必选子公司，市值约 100 亿元</td></tr><tr><td class='k-name'>杭州柯林</td><td class='k-tag'><span>本体</span></td><td>收购本体产品并供货北美大模型客户，市值约 100 亿元</td></tr></tbody></table>
+        <div class='others'><div class='others-t'>其余提及标的（仅列名称）</div><div class='chips'><span class='chip'>宇树</span><span class='chip'>智元</span><span class='chip'>银河通用</span><span class='chip'>优必选</span><span class='chip'>上纬新材</span><span class='chip'>旭升集团</span><span class='chip'>星源卓镁</span><span class='chip'>伊之密</span><span class='chip'>福赛科技</span><span class='chip'>恒勃股份</span><span class='chip'>宁波东力</span><span class='chip'>铁流股份</span><span class='chip'>恒立液压</span><span class='chip'>杭州新剑</span><span class='chip'>金沃股份</span><span class='chip'>五洲新春</span><span class='chip'>北特科技</span><span class='chip'>浙江荣泰</span><span class='chip'>恒而达</span><span class='chip'>福莱新材</span><span class='chip'>汉威科技</span><span class='chip'>奥比中光</span><span class='chip'>天准科技</span><span class='chip'>华依科技</span><span class='chip'>创维数字</span><span class='chip'>利亚德</span><span class='chip'>海天瑞声</span><span class='chip'>凡拓数创</span><span class='chip'>昆仑万维</span><span class='chip'>索辰科技</span><span class='chip'>协创数据</span></div></div>
+      </div>
+    </article>
+    <article class="sec">
+      <div class="sec-h"><span class="sec-no">四</span><h3>电力设备 / 新能源 / 国防军工</h3>
+        <p class="sec-tone">铜箔与海风是 2027 年最确定的两条盈利修复线。</p></div>
+      <div class="tri">
+        <div class="tri-box supply"><h4>供需与预期差</h4><p>储能触底：欧洲户储发力、国内容量电价提升回报，2027 锂电需求 3.3TWh（+19.5%），储能 +34% 领跑；铜箔盈利从 1500-2000 修复到 5000-6000 元/吨。</p><p class='xf'>预期差在节奏：2027-28 海风新增 10-15GW，军工 PE 不到 50 倍、近十年 4% 分位。</p></div>
+        <div class="tri-col">
+          <div class="tri-box turn"><h4>关键拐点</h4><p>2026 年报能否确认铜箔加工费维持；2027 年海风招标与欧洲 CfD 是否同时落地；国内储能回报政策兑现到项目 IRR。</p></div>
+          <div class="tri-box falsify"><h4>证伪点</h4><p>铝与锂电产能出清慢于预期，价格修复被新增供给打断；海风开工与并网节奏再度后移；储能补贴退坡导致独立储能回报测算失真。</p></div>
+        </div>
+      </div>
+      <div class="stk">
+        <div class="stk-t">本板块标的 <span class="stk-sub">重点标附标签与锚点，其余仅列名称</span></div>
+        <table class="stk-table"><thead><tr><th>名称</th><th>标签</th><th>锚点</th></tr></thead><tbody><tr><td class='k-name'>德业股份</td><td class='k-tag'><span>核心</span></td><td>西欧与亚非拉份额提升、高分红</td></tr><tr><td class='k-name'>德福科技</td><td class='k-tag'><span>铜箔</span></td><td>加工费维持+国产替代双逻辑</td></tr><tr><td class='k-name'>铜冠铜箔</td><td class='k-tag'><span>铜箔</span></td><td>同上，材料列为铜箔重点推荐</td></tr><tr><td class='k-name'>泰金新能</td><td class='k-tag'><span>技术</span></td><td>完成 1.5μm 载体铜箔试制，通过华为等验证</td></tr><tr><td class='k-name'>特锐德</td><td class='k-tag'><span>订单</span></td><td>预中标国家电网项目 9261.1 万元</td></tr><tr><td class='k-name'>中船防务</td><td class='k-tag'><span>募资</span></td><td>拟定增募资不超 22 亿元</td></tr></tbody></table>
+        <div class='others'><div class='others-t'>其余提及标的（仅列名称）</div><div class='chips'><span class='chip'>阳光电源</span><span class='chip'>海博思创</span><span class='chip'>上能电气</span><span class='chip'>思源电气</span><span class='chip'>固德威</span><span class='chip'>思格新能</span><span class='chip'>宁德时代</span><span class='chip'>比亚迪</span><span class='chip'>厦钨新能</span><span class='chip'>上海洗霸</span><span class='chip'>宏工科技</span><span class='chip'>珠海冠宇</span><span class='chip'>欣旺达</span><span class='chip'>中熔电气</span><span class='chip'>大金重工</span><span class='chip'>锐科激光</span><span class='chip'>华丰科技</span><span class='chip'>中航光电</span><span class='chip'>航天电器</span></div></div>
+      </div>
+    </article>
+    <article class="sec">
+      <div class="sec-h"><span class="sec-no">五</span><h3>医药与 AI 制药（湿实验与手术机器人）</h3>
+        <p class="sec-tone">AI 制药的瓶颈不在算法，在湿实验产能。</p></div>
+      <div class="tri">
+        <div class="tri-box supply"><h4>供需与预期差</h4><p>验证反而稀缺：临床管线 3→198 条，分子须经湿实验验证成药性并回喂模型；靶点蛋白 35 亿→86 亿美元（CAGR 14%）。</p><p class='xf'>预期差在渗透率：AIDD 每提一档，高通量验证订单先行；手术机器人欧洲已首台装机并在推进 CE。</p></div>
+        <div class="tri-col">
+          <div class="tri-box turn"><h4>关键拐点</h4><p>AIDD 渗透率提升带动高通量试剂与技术服务订单；三友医疗欧洲 CE 认证与装机进度；百普赛斯的湿实验闭环交付周期（CHO-Direct 最快 7 天）。</p></div>
+          <div class="tri-box falsify"><h4>证伪点</h4><p>下游研发投入下行，湿实验需求随管线收缩；试剂与服务竞争加剧压毛利；手术机器人海外注册进度不及预期。</p></div>
+        </div>
+      </div>
+      <div class="stk">
+        <div class="stk-t">本板块标的 <span class="stk-sub">重点标附标签与锚点，其余仅列名称</span></div>
+        <table class="stk-table"><thead><tr><th>名称</th><th>标签</th><th>锚点</th></tr></thead><tbody><tr><td class='k-name'>百普赛斯</td><td class='k-tag'><span>首次覆盖</span></td><td>国内份额 21.9%、全球 2.7%，5000+ SKU、覆盖全球 Top20 药企且复购率 100%；2026-28 净利 2.19/3.06/3.93 亿元，对应 PE 65/47/36 倍</td></tr><tr><td class='k-name'>三友医疗</td><td class='k-tag'><span>四星</span></td><td>孵化多臂脊柱手术机器人通过药监局创新特别审查，Implanet 完成欧洲首台装机并推进 CE 认证</td></tr></tbody></table>
+        
+      </div>
+    </article>
+    <article class="sec">
+      <div class="sec-h"><span class="sec-no">六</span><h3>3D 打印与家电消费硬件</h3>
+        <p class="sec-tone">3D 打印的涨价逻辑已从成本驱动换成需求驱动。</p></div>
+      <div class="tri">
+        <div class="tri-box supply"><h4>供需与预期差</h4><p>量价同向：中国占入门级出货 95%，1-10 月出口 680 万台、24.2 亿美元（+120%）；白电股息率超 4%，热泵出口 +47.9%（对欧 +77%）。</p><p class='xf'>预期差在涨价时点：2027 年乳酸缺口近 15 万吨，PLA 涨价集中 2027H1，2028 才转紧平衡。</p></div>
+        <div class="tri-col">
+          <div class="tri-box turn"><h4>关键拐点</h4><p>2027H1 PLA 涨价落地与耗材国产替代同步；热泵对欧出口延续高增；AI 端侧（眼镜、NAS、投影）渗透率抬升带来低基数增量。</p></div>
+          <div class="tri-box falsify"><h4>证伪点</h4><p>国补退坡与地产疲软使内需二次下修；出口高基数下增速回落；原材料与汇率反向波动，先吃掉的是出口端毛利。</p></div>
+        </div>
+      </div>
+      <div class="stk">
+        <div class="stk-t">本板块标的 <span class="stk-sub">重点标附标签与锚点，其余仅列名称</span></div>
+        <table class="stk-table"><thead><tr><th>名称</th><th>标签</th><th>锚点</th></tr></thead><tbody><tr><td class='k-name'>创想三维</td><td class='k-tag'><span>核心</span></td><td>消费级 3D 打印全球领先、扫描仪市场份额第一</td></tr><tr><td class='k-name'>金丹科技</td><td class='k-tag'><span>PLA</span></td><td>乳酸与聚乳酸产能，直接受益 2027 缺口</td></tr><tr><td class='k-name'>海正生材</td><td class='k-tag'><span>PLA</span></td><td>聚乳酸环节，与乳酸缺口同向</td></tr><tr><td class='k-name'>儒竞科技</td><td class='k-tag'><span>热泵+机器人</span></td><td>热泵主业修复叠加人形机器人量产交付，毛利改善</td></tr><tr><td class='k-name'>联科技</td><td class='k-tag'><span>AI 端侧</span></td><td>消费级 NAS 与消费电子，受益元器件降价弹性</td></tr><tr><td class='k-name'>家联科技</td><td class='k-tag'><span>耗材</span></td><td>3D 打印耗材国产替代</td></tr></tbody></table>
+        <div class='others'><div class='others-t'>其余提及标的（仅列名称）</div><div class='chips'><span class='chip'>拓竹科技（未上市）</span><span class='chip'>思看科技</span><span class='chip'>奥比中光</span><span class='chip'>极米科技</span><span class='chip'>比依股份</span></div></div>
+      </div>
+    </article>
+    <article class="sec">
+      <div class="sec-h"><span class="sec-no">七</span><h3>有色金属 / 稀土 / 动力煤</h3>
+        <p class="sec-tone">稀缺定价在稀土，过剩出清在铝与锂电。</p></div>
+      <div class="tri">
+        <div class="tri-box supply"><h4>供需与预期差</h4><p>稀土定价权来自制度：《稀土管理条例》裁量基准落地；有色成本筑底——AI 已成铜的定价因子，锂电过剩 10.7 万吨、铝由缺转剩 152 万吨。</p><p class='xf'>预期差在制度而非需求：出口管控使海外库存见底，部分元素内外价差达 200 倍；动力煤看供给，山西前 11 月 -16.4%。</p></div>
+        <div class="tri-col">
+          <div class="tri-box turn"><h4>关键拐点</h4><p>2027 年配置口径已经给了顺序：锂电 Q1 淡季后右侧布局、铝逢高沽空、铜宽幅震荡观望；价格中枢为碳酸锂 7-13 万元/吨、沪铝 17800-20500 元/吨、多晶硅 2.8-4.5 万元/吨、工业硅 8000-9500 元/吨、5500 大卡动力煤均价约 860 元（区间 800-1100 元）。</p></div>
+          <div class="tri-box falsify"><h4>证伪点</h4><p>宏观紧缩与美元走高压制整体金属价格；铝与锂电出清慢于预期，过剩延续到 2028；山西复产或印尼出口政策放开，煤价缺口逻辑瞬间消失。</p></div>
+        </div>
+      </div>
+      <div class="stk">
+        <div class="stk-t">本板块标的 <span class="stk-sub">重点标附标签与锚点，其余仅列名称</span></div>
+        <table class="stk-table"><thead><tr><th>名称</th><th>标签</th><th>锚点</th></tr></thead><tbody><tr><td class='k-name'>北方稀土</td><td class='k-tag'><span>增持</span></td><td>资源依托白云鄂博矿，控股股东拟增持 6 亿-12 亿元</td></tr><tr><td class='k-name'>九菱科技</td><td class='k-tag'><span>投产</span></td><td>稀土永磁车间 2025 年 6 月已批量投产</td></tr><tr><td class='k-name'>重庆钢铁</td><td class='k-tag'><span>风险提示</span></td><td>公告 A 股收盘价首次低于 1 元</td></tr></tbody></table>
+        <div class='others'><div class='others-t'>其余提及标的（仅列名称）</div><div class='chips'><span class='chip'>英洛华</span></div></div>
+      </div>
+    </article>
+    <article class="sec">
+      <div class="sec-h"><span class="sec-no">八</span><h3>农业与农产品</h3>
+        <p class="sec-tone">2027H2 蛋白类共振，油脂先底后升。</p></div>
+      <div class="tri">
+        <div class="tri-box supply"><h4>供需与预期差</h4><p>三条供给曲线撞在同一窗：肉牛去化叠加配额、犊牛头均利润超 6000 元；奶牛缺后备牛且进口降 30%；生猪 2027Q1 是供应高点。</p><p class='xf'>预期差在错位：油脂收紧来自生物柴油，盈余缩至 583 万吨、印尼 B50 把棕榈油推到 1600 万吨。</p></div>
+        <div class="tri-col">
+          <div class="tri-box turn"><h4>关键拐点</h4><p>节奏被材料写得较细：肉牛小幅上行（犊牛更强）、奶价 Q2 后加速、生猪 Q2 后回升（H2 合约有望破 12000）、蛋鸡先弱后强；油脂先底后升、核心多配棕榈油；玉米 2100-2250 逢高沽空、白糖 4900-5600、棉花 15000-17000、苹果 4300-6200、红枣 5300-6300 筑底。</p></div>
+          <div class="tri-box falsify"><h4>证伪点</h4><p>能繁母猪去化被 PSY/MSY 提升部分抵消，猪价弹性弱于历史；马来棕榈油库存创 370 万吨新高，短期压制油脂上行；天气与贸易政策扰动使周期错位。</p></div>
+        </div>
+      </div>
+      <div class="stk">
+        <div class="stk-t">本板块标的 <span class="stk-sub">重点标附标签与锚点，其余仅列名称</span></div>
+        <table class="stk-table"><thead><tr><th>名称</th><th>标签</th><th>锚点</th></tr></thead><tbody><tr><td colspan='3' class='k-empty'>材料未点名具体个股</td></tr></tbody></table>
+        
+      </div>
+    </article>
+    <article class="sec">
+      <div class="sec-h"><span class="sec-no">九</span><h3>宏观经济 / 海外金融 / A 股港股策略</h3>
+        <p class="sec-tone">美元先强后弱，全年节奏前低后高，政策不搞强刺激。</p></div>
+      <div class="tri">
+        <div class="tri-box supply"><h4>供需与预期差</h4><p>海外看美元与财政：2027Q1 美元或摸 108-110，分治政府抑制财政，10Y 美债回落至 4.0-4.2%，下跌是估值收缩而非信用事件。</p><p class='xf'>预期差在节奏：国内稳字当头、先扩消费再促投资；港股估值底已确认但被 5% 美债压制，等美债回落与外资回补。</p></div>
+        <div class="tri-col">
+          <div class="tri-box turn"><h4>关键拐点</h4><p>港股估值底已确认：恒生科技 PE 13 倍（5 年 10% 分位、比美股便宜约 1/3）、恒指 PE 10 倍，但被 5% 以上的美债收益率压制，2026 年融资 7400 亿与 1.1 万亿解禁是流动性堰塞湖；A 股上半年偏防守、下半年随降息预期与业绩兑现转进攻；大类配置口径为中债逢低买（30 年下探 1.80%）、美债确定性最高、黄金 3500 美元下左侧（3500-4000 震荡、最坏 3100）、原油中枢回落至 80-85 美元、恒科 3500 点下空间≤10% 适合左侧定投。</p></div>
+          <div class="tri-box falsify"><h4>证伪点</h4><p>2027 年中 AI 下游仍无可持续商业模式，演变为泡沫与资本开支削减；美联储再加息 3-4 次冲击银行贷款与证券资本；港股主动外资未回流、巨额解禁压制；国内社融脉冲下行。</p></div>
+        </div>
+      </div>
+      <div class="stk">
+        <div class="stk-t">本板块标的 <span class="stk-sub">重点标附标签与锚点，其余仅列名称</span></div>
+        <table class="stk-table"><thead><tr><th>名称</th><th>标签</th><th>锚点</th></tr></thead><tbody><tr><td colspan='3' class='k-empty'>材料未点名具体个股</td></tr></tbody></table>
+        <div class='others'><div class='others-t'>其余提及标的（仅列名称）</div><div class='chips'><span class='chip'>饮料乳品</span><span class='chip'>纺织服装</span><span class='chip'>医药</span><span class='chip'>中药</span><span class='chip'>药店</span><span class='chip'>银行保险</span><span class='chip'>煤炭石油</span><span class='chip'>水电燃气</span><span class='chip'>食饮龙头</span><span class='chip'>硬科技半导体</span><span class='chip'>智能电动车</span><span class='chip'>创新药</span><span class='chip'>互联网平台</span></div></div>
+      </div>
+    </article>
+<div class="foot">所有预测与观点均源自原材料，不构成投资建议</div>
+</div></body></html>
