@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1224 手机竖版信息图</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-text-size-adjust:100%}
+body{background:#eef1f6;color:#1e293b;font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;padding:10px 10px 24px;word-break:keep-all;overflow-wrap:break-word}
+.mpage{background:#fff;border-radius:14px;padding:14px 13px 12px;margin:0 auto 12px;max-width:520px;box-shadow:0 2px 10px rgba(15,23,42,.07);display:flex;flex-direction:column}
+.mhead{border-bottom:3px solid #0d9488;padding-bottom:8px;margin-bottom:12px}
+.mhead h1{font-size:15.5px;color:#0f172a;line-height:1.4}
+.mhead .tag{display:inline-block;margin-top:5px;background:#ccfbf1;color:#0f766e;font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:999px}
+.mhead .sub{font-size:10.5px;color:#64748b;margin-top:5px}
+.cards{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:560px){.cards{grid-template-columns:1fr 1fr}}
+.mcard{background:#f8fafc;border:1px solid #e2e8f0;border-top:3px solid #0d9488;border-radius:10px;padding:10px 11px}
+.mcard-h{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.mno{color:#fff;font-size:10.5px;width:17px;height:17px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 auto}
+.mcard-h h3{font-size:12.8px;color:#0f172a;line-height:1.35}
+.mtone{font-size:11px;color:#0f766e;font-weight:700;margin-bottom:5px}
+.mbody{font-size:11.2px;color:#334155;line-height:1.55}
+.mstk{margin-top:7px;padding-top:6px;border-top:1px dashed #cbd5e1}
+.mstk-t{font-size:10px;color:#94a3b8;display:block;margin-bottom:4px}
+.scs{display:flex;flex-wrap:wrap;gap:4px}
+.sc{font-size:10.5px;color:#0f172a;background:#fff;border:1px solid #e2e8f0;border-radius:5px;padding:1px 6px;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
+.bd{font-style:normal;font-size:9px;background:#0d9488;color:#fff;border-radius:3px;padding:0 2px;line-height:1.35}
+.mrisk{margin-top:6px;background:#fef2f2;border-left:3px solid #dc2626;border-radius:4px;padding:5px 7px;font-size:10.5px;color:#991b1b;line-height:1.5}
+.legend{font-size:9.8px;color:#94a3b8;margin-top:9px;border-top:1px dashed #cbd5e1;padding-top:6px;line-height:1.5}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.kpi{background:#f8fafc;border:1px solid #e2e8f0;border-top:3px solid #0d9488;border-radius:8px;padding:9px 10px}
+.kpi-l{font-size:10.2px;color:#64748b;line-height:1.35;min-height:26px}
+.kpi-v{font-size:17px;font-weight:800;margin:3px 0 2px;letter-spacing:-.5px}
+.kpi-n{font-size:9.8px;color:#64748b;line-height:1.4}
+.bar{margin-bottom:9px}
+.bar-l{display:flex;justify-content:space-between;font-size:10.5px;color:#334155;margin-bottom:3px;gap:8px}
+.bar-l strong{white-space:nowrap}
+.bar-bg{background:#e2e8f0;height:10px;border-radius:5px;overflow:hidden}
+.bar-f{height:100%;border-radius:5px}
+.h3s{font-size:12px;color:#0f172a;margin:2px 0 8px;padding-left:8px;border-left:3px solid #0d9488}
+table.rng{width:100%;border-collapse:collapse;font-size:10.6px}
+table.rng th{background:#0f172a;color:#fff;padding:6px;text-align:left;font-weight:600;white-space:nowrap}
+table.rng td{padding:6px;border-bottom:1px solid #eef2f7;vertical-align:top}
+.r-name{font-weight:700;white-space:nowrap}
+.r-mid{color:#0f766e;font-weight:600}
+.r-risk{color:#991b1b}
+.step{border:1px solid #99f6e4;border-radius:9px;padding:9px 10px}
+.step h4{font-size:11.8px;color:#115e59;margin-bottom:3px}
+.step p{font-size:10.8px;color:#334155;line-height:1.5}
+.down{text-align:center;color:#0d9488;font-size:17px;font-weight:800;line-height:1.25;margin:2px 0}
+.chain{margin-bottom:14px}
+.chain-t{font-size:11.5px;color:#0f172a;font-weight:700;margin-bottom:7px;background:#f0fdfa;border-radius:6px;padding:6px 9px}
+.r3{background:#fef2f2;border-left:3px solid #dc2626;border-radius:5px;padding:7px 9px;margin-bottom:7px}
+.r3 b{display:block;font-size:11px;color:#991b1b;margin-bottom:2px}
+.r3 span{font-size:10.6px;color:#7f1d1d;line-height:1.5}
+.mfoot{border-top:1px dashed #cbd5e1;padding-top:7px;margin-top:10px;font-size:9.5px;color:#94a3b8;line-height:1.55;display:flex;flex-direction:column;gap:2px}
+@media print{body{background:#fff;padding:0}.mpage{box-shadow:none;border-radius:0;max-width:none;margin:0;page-break-after:always}}
+</style></head><body>
+
+<!-- 第 1 屏：主线卡 -->
+<div class="mpage">
+  <div class="mhead">
+    <h1>核心概念图谱：今日新增主线与板块风险点</h1>
+    <span class="tag">第 1 / 3 屏｜概念图谱</span>
+    <div class="sub">按当日材料重排，单列流式阅读</div>
+  </div>
+  <div class="cards">
+  <div class="mcard" style="border-top-color:#dc2626">
+    <div class="mcard-h"><span class="mno" style="background:#dc2626">1</span><h3>网安与抗量子密码 PQC</h3></div>
+    <p class="mtone">这是全场唯一已经收到钱的 AI 副作用。</p>
+    <p class="mbody">Cloudflare 求助量 +3000%；天融信 AI 安全收入 1.88 亿、奇安信订单 +223%；PQC 迁移提前至 2027 年。</p>
+    <div class="mstk"><span class="mstk-t">代表股</span><div class="scs"><span class='sc'>格尔软件<i class='bd'>交</i></span><span class='sc'>芯海科技</span><span class='sc'>天融信</span><span class='sc'>奇安信</span><span class='sc'>亚信安全</span></div></div>
+    <div class="mrisk"><b>风险：</b>国内 PQC 正式国标未发，标准空白期拉长；AI 安全收入多为存量预算升级。</div>
+  </div>
+  <div class="mcard" style="border-top-color:#0891b2">
+    <div class="mcard-h"><span class="mno" style="background:#0891b2">2</span><h3>AI 制药与湿实验闭环</h3></div>
+    <p class="mtone">瓶颈不在算法，在湿实验产能。</p>
+    <p class="mbody">AI 临床管线 3→198 条；重组蛋白 35 亿→86 亿美元（CAGR 14%）；CHO-Direct 最快 7 天闭环。</p>
+    <div class="mstk"><span class="mstk-t">代表股</span><div class="scs"><span class='sc'>百普赛斯<i class='bd'>首</i></span><span class='sc'>三友医疗</span></div></div>
+    <div class="mrisk"><b>风险：</b>下游研发投入不及预期；PE 65 倍对增速极度敏感。</div>
+  </div>
+  <div class="mcard" style="border-top-color:#059669">
+    <div class="mcard-h"><span class="mno" style="background:#059669">3</span><h3>机器人：数据层与镁合金</h3></div>
+    <p class="mtone">瓶颈从模型移到了真机数据。</p>
+    <p class="mbody">国内真机有效数据 50-100 万小时，距 1000 万小时门槛差 20 倍；年底周产近 2500 台；镁单机 ASP 望 3000-5000 元。</p>
+    <div class="mstk"><span class="mstk-t">代表股</span><div class="scs"><span class='sc'>模塑科技</span><span class='sc'>中广天择</span><span class='sc'>恒帅股份</span><span class='sc'>绿的谐波</span><span class='sc'>锋龙股份</span><span class='sc'>杭州柯林</span></div></div>
+    <div class="mrisk"><b>风险：</b>真机遥操良率不足 50%，采集成本难摊薄；本体批量良率与定点份额存延迟。</div>
+  </div>
+  <div class="mcard" style="border-top-color:#7c3aed">
+    <div class="mcard-h"><span class="mno" style="background:#7c3aed">4</span><h3>AI 债务峰值与信用分化</h3></div>
+    <p class="mtone">景气与信用条件第一次分叉。</p>
+    <p class="mbody">2027 年 AI 发债 9400 亿美元为峰值（+25%）；开支升至 1.6 万亿美元以上；甲骨文 CDS 约 300BP。</p>
+    <div class="mstk"><span class="mstk-t">代表股</span><div class="scs"><span class='sc'>中际旭创<i class='bd'>交</i></span><span class='sc'>爱丽家居<i class='bd'>并</i></span><span class='sc'>英集芯<i class='bd'>并</i></span><span class='sc'>华虹宏力<i class='bd'>并</i></span><span class='sc'>斯迪克<i class='bd'>并</i></span></div></div>
+    <div class="mrisk"><b>风险：</b>低评级发行人信用风险加剧；若 2027 年中无应用买单则削减开支。</div>
+  </div>
+  <div class="mcard" style="border-top-color:#ea580c">
+    <div class="mcard-h"><span class="mno" style="background:#ea580c">5</span><h3>3D 打印与家电出口</h3></div>
+    <p class="mtone">涨价逻辑已从成本驱动换成需求驱动。</p>
+    <p class="mbody">1-10 月出口 680 万台、出口额 24.2 亿美元（+120%）；2027 年全球乳酸缺口近 15 万吨；热泵对欧 +77%。</p>
+    <div class="mstk"><span class="mstk-t">代表股</span><div class="scs"><span class='sc'>创想三维</span><span class='sc'>金丹科技</span><span class='sc'>海正生材</span><span class='sc'>儒竞科技</span><span class='sc'>家联科技</span></div></div>
+    <div class="mrisk"><b>风险：</b>国补退坡与内需偏弱；原材料与汇率反向波动先吃掉出口毛利。</div>
+  </div>
+  <div class="mcard" style="border-top-color:#ca8a04">
+    <div class="mcard-h"><span class="mno" style="background:#ca8a04">6</span><h3>稀土、电新与周期农业</h3></div>
+    <p class="mtone">稀缺定价在稀土，过剩出清在铝与锂电。</p>
+    <p class="mbody">部分稀土元素内外价差达 200 倍；铜箔盈利修至 5000-6000 元/吨；2027-28 海风新增 10-15GW。</p>
+    <div class="mstk"><span class="mstk-t">代表股</span><div class="scs"><span class='sc'>北方稀土</span><span class='sc'>九菱科技</span><span class='sc'>德业股份</span><span class='sc'>德福科技</span><span class='sc'>重庆钢铁<i class='bd'>警</i></span></div></div>
+    <div class="mrisk"><b>风险：</b>铝与锂电出清慢于预期；山西复产或印尼放开出口，煤价缺口逻辑消失。</div>
+  </div>
+  <div class="mcard" style="border-top-color:#2563eb">
+    <div class="mcard-h"><span class="mno" style="background:#2563eb">7</span><h3>港股展望与配置口径</h3></div>
+    <p class="mtone">估值底已确认，等的是资金面。</p>
+    <p class="mbody">恒生科技 PE 13 倍、恒指 PE 10 倍；2026 年融资 7400 亿、解禁 1.1 万亿；恒科 3500 点下空间≤10%。</p>
+    <div class="mstk"><span class="mstk-t">代表股</span><div class="scs"><span class='sc'>恒生科技</span><span class='sc'>中债 30 年</span><span class='sc'>黄金</span><span class='sc'>红利底仓</span></div></div>
+    <div class="mrisk"><b>风险：</b>强美元与美债高位延续；主动外资回补需业绩确认，巨额解禁压制反弹。</div>
+  </div></div>
+  <div class="legend">简标：交=交流主体｜首=首次覆盖｜并=并购/增资/扩产｜警=风险提示。未带标者为材料提及梳理，不作定性。</div>
+  <div class="mfoot">
+    <span>当日口径：2026-12-24（周四·收盘后）研报材料 5 篇 + 调研纪要 26 篇 + 研报信息图 3 页</span>
+    <span>所有预测与观点均源自当日原材料，不构成投资建议</span>
+  </div>
+</div>
+
+<!-- 第 2 屏：KPI 与区间表 -->
+<div class="mpage">
+  <div class="mhead">
+    <h1>数据看板：安全需求、债务峰值与出口增速</h1>
+    <span class="tag">第 2 / 3 屏｜KPI 与区间</span>
+    <div class="sub">核心数字锚点与结构性缺口</div>
+  </div>
+  <div class="kgrid"><div class="kpi" style="border-top-color:#dc2626"><div class="kpi-l">Cloudflare 求助量</div>
+        <div class="kpi-v" style="color:#dc2626">+3000%</div><div class="kpi-n">12 月以来 AI 攻击工具激增</div></div><div class="kpi" style="border-top-color:#6d28d9"><div class="kpi-l">2027 年 AI 债务发行</div>
+        <div class="kpi-v" style="color:#6d28d9">9,400 亿美元</div><div class="kpi-n">同比 +25%，资本开支超 1.6 万亿</div></div><div class="kpi" style="border-top-color:#0d9488"><div class="kpi-l">AI 临床管线</div>
+        <div class="kpi-v" style="color:#0d9488">3 → 198 条</div><div class="kpi-n">2017 至 2026 年湿实验需求爆发</div></div><div class="kpi" style="border-top-color:#c2410c"><div class="kpi-l">1-10 月 3D 打印出口</div>
+        <div class="kpi-v" style="color:#c2410c">680 万台</div><div class="kpi-n">同比近翻倍，中国占入门级 95%</div></div></div>
+  <div class="h3s">关键赛道需求与缺口</div>
+  <div class="bar"><div class="bar-l"><span>国内真机数据存量（万小时）</span><strong>50-100</strong></div>
+      <div class="bar-bg"><div class="bar-f" style="width:10%;background:#f59e0b"></div></div></div><div class="bar"><div class="bar-l"><span>商业化门槛需求（万小时）</span><strong>1,000（差 20 倍）</strong></div>
+      <div class="bar-bg"><div class="bar-f" style="width:100%;background:#ef4444"></div></div></div><div class="bar"><div class="bar-l"><span>热泵对欧洲出口同比</span><strong>+77%</strong></div>
+      <div class="bar-bg"><div class="bar-f" style="width:77%;background:#0d9488"></div></div></div><div class="bar"><div class="bar-l"><span>全球锂电需求增速（储能）</span><strong>+34%</strong></div>
+      <div class="bar-bg"><div class="bar-f" style="width:34%;background:#2563eb"></div></div></div>
+  <div class="h3s" style="margin-top:12px">估值与周期区间对照</div>
+  <table class="rng">
+    <thead><tr><th>指标 / 品种</th><th>当前</th><th>预期 / 区间</th><th>风险</th></tr></thead>
+    <tbody><tr><td class='r-name'>恒生科技 PE</td><td>约 13 倍</td><td class='r-mid'>比美股便宜约 1/3</td><td class='r-risk'>需外资回补</td></tr><tr><td class='r-name'>10Y 美债</td><td>4.8-5.0%</td><td class='r-mid'>4.0%-4.2%</td><td class='r-risk'>通胀粘性</td></tr><tr><td class='r-name'>动力煤 5500 大卡</td><td>860-870 元/吨</td><td class='r-mid'>800-1100 元/吨</td><td class='r-risk'>波动率放大</td></tr><tr><td class='r-name'>碳酸锂</td><td>—</td><td class='r-mid'>7-13 万元/吨</td><td class='r-risk'>过剩 10.7 万吨</td></tr><tr><td class='r-name'>中证军工 PE</td><td>不到 50 倍</td><td class='r-mid'>近十年 4% 分位</td><td class='r-risk'>订单兑现节奏</td></tr></tbody>
+  </table>
+  <div class="mfoot">
+    <span>当日口径：2026-12-24 收盘后材料，区间为本年度展望口径</span>
+    <span>数据均来自当日上传材料，不构成投资建议</span>
+  </div>
+</div>
+
+<!-- 第 3 屏：纵向传导链 + 总风控 -->
+<div class="mpage">
+  <div class="mhead">
+    <h1>逻辑图解：AI 风险传导链与港股反转路径</h1>
+    <span class="tag">第 3 / 3 屏｜传导与风控</span>
+    <div class="sub">纵向自上而下阅读，每一环为前置条件</div>
+  </div>
+  <div class="chain">
+    <div class="chain-t">传导链一 · AI 资本开支：从自由现金流转负到信用分化</div>
+    <div class="step" style="background:#fee2e2;border-color:#fca5a5"><h4>自由现金流转负</h4><p>2026 年 6 月成为上半场拐点，云厂与 AI 发行人对外部信贷依赖上升。</p></div><div class="down">↓</div><div class="step" style="background:#fef3c7;border-color:#fcd34d"><h4>债务供给峰值</h4><p>2027 年发债升至 9400 亿美元，融资从长久期电力壳体转向 5 年期芯片硬件。</p></div><div class="down">↓</div><div class="step" style="background:#fee2e2;border-color:#fca5a5"><h4>信用风险分化</h4><p>AA 级云厂 CDS 安全，低质量主体受挤压（甲骨文约 300BP），利差成泄压阀。</p></div><div class="down">↓</div><div class="step" style="background:#dcfce7;border-color:#86efac"><h4>2028 恢复依赖下降</h4><p>若 2027 年中应用买单验证成功则 FCF 转正；否则面临资本开支削减。</p></div>
+  </div>
+  <div class="chain">
+    <div class="chain-t">传导链二 · 港股科技：戴维斯双杀后的反转触发</div>
+    <div class="step" style="background:#fee2e2;border-color:#fca5a5"><h4>现状：估值底已现</h4><p>上半年杀盈利、下半年杀估值，恒生科技 PE 降至 13 倍（5 年 10% 分位以内）。</p></div><div class="down">↓</div><div class="step" style="background:#f0fdfa;border-color:#99f6e4"><h4>催化 1：AI 应用兑现</h4><p>下游商业化验证收入增长，打消 AI 投入天花板担忧。</p></div><div class="down">↓</div><div class="step" style="background:#f0fdfa;border-color:#99f6e4"><h4>催化 2：资金面逆转</h4><p>南向资金重新流入 + 美元二季度后回落带动主动外资回补。</p></div><div class="down">↓</div><div class="step" style="background:#dcfce7;border-color:#86efac"><h4>催化 3：政策推进</h4><p>“先扩消费促投资”与六张网建设落地，带动盈利预期上修。</p></div>
+  </div>
+  <div class="h3s">底部总风控</div>
+  <div class='r3'><b>地缘与出口管制</b><span>美众议院 331:0 通过法案，先进制程扩产及存量设备维保面临双受阻。</span></div><div class='r3'><b>信用与衍生品</b><span>关注英伟达 CDS 与高杠杆算力云厂的债务再融资风险。</span></div><div class='r3'><b>需求证伪</b><span>若至 2027 年年中 AI 仍无可持续下游应用，上游硬件面临估值与盈利双杀。</span></div>
+  <div class="mfoot">
+    <span>当日口径：2026-12-24 材料；打印/另存 PDF 时每屏一页</span>
+    <span>提示：浏览器 Ctrl+P → 另存为 PDF 可得竖版长图</span>
+  </div>
+</div>
+
+</body></html>
