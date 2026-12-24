@@ -1,5 +1,5 @@
 /* 投资消化笔记 Service Worker —— 保底离线可读，内容始终网络优先取新 */
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE = 'invest-digest-' + VERSION;
 const SCOPE = new URL('./', self.location.href).href;
 const CORE = [
