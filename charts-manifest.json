@@ -5,44 +5,40 @@
       "title": "2026.12.23 十大产业主线 · 信息图",
       "ll": [
         {
-          "file": "charts/2026-12-24/LL-01.png",
+          "file": "charts/2026-12-24/LL-01.svg",
           "name": "十板块速查矩阵（一锚一险＋速查个股）"
         },
         {
-          "file": "charts/2026-12-24/LL-02.png",
+          "file": "charts/2026-12-24/LL-02.svg",
           "name": "关键数字 · 必核风险 · 观察项 · 配置闸门"
         }
       ],
       "dt": [
         {
-          "file": "charts/2026-12-24/DT-01.png",
+          "file": "charts/2026-12-24/DT-01.svg",
           "name": "核心概念图谱（10 板块逻辑／数据／前景／风险）"
         },
         {
-          "file": "charts/2026-12-24/DT-02.png",
+          "file": "charts/2026-12-24/DT-02.svg",
           "name": "全量个股图谱（上）· 板块 01–03"
         },
         {
-          "file": "charts/2026-12-24/DT-03.png",
+          "file": "charts/2026-12-24/DT-03.svg",
           "name": "全量个股图谱（中）· 板块 04–07"
         },
         {
-          "file": "charts/2026-12-24/DT-04.png",
+          "file": "charts/2026-12-24/DT-04.svg",
           "name": "全量个股图谱（下）· 板块 08–10 ＋ 跨板块共振"
         },
         {
-          "file": "charts/2026-12-24/DT-05.png",
+          "file": "charts/2026-12-24/DT-05.svg",
           "name": "关键数据对比 · 估值股息 · 2027 价格中枢"
         },
         {
-          "file": "charts/2026-12-24/DT-06.png",
+          "file": "charts/2026-12-24/DT-06.svg",
           "name": "三条传导链路 · 时间节奏 · 配置与风险闸门"
         }
-      ],
-      "pdf": {
-        "ll": "charts/2026-12-24/longlong.pdf",
-        "dt": "charts/2026-12-24/detail.pdf"
-      }
+      ]
     }
   ]
 }
