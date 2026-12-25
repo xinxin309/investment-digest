@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1225 手机竖版信息图</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-text-size-adjust:100%}
+body{background:#eef1f6;color:#1e293b;font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;padding:10px 10px 24px;word-break:keep-all;overflow-wrap:break-word}
+.mpage{background:#fff;border-radius:14px;padding:14px 13px 12px;margin:0 auto 12px;max-width:520px;box-shadow:0 2px 10px rgba(15,23,42,.07);display:flex;flex-direction:column}
+.mhead{border-bottom:3px solid #0d9488;padding-bottom:8px;margin-bottom:12px}
+.mhead h1{font-size:15.5px;color:#0f172a;line-height:1.4}
+.mhead .tag{display:inline-block;margin-top:5px;background:#ccfbf1;color:#0f766e;font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:999px}
+.mhead .sub{font-size:10.5px;color:#64748b;margin-top:5px}
+.cards{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:560px){.cards{grid-template-columns:1fr 1fr}}
+.mcard{background:#f8fafc;border:1px solid #e2e8f0;border-top:3px solid #0d9488;border-radius:10px;padding:10px 11px}
+.mcard-h{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.mno{color:#fff;font-size:10.5px;width:17px;height:17px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 auto}
+.mcard-h h3{font-size:12.8px;color:#0f172a;line-height:1.35}
+.mtone{font-size:11px;color:#0f766e;font-weight:700;margin-bottom:5px}
+.mbody{font-size:11.2px;color:#334155;line-height:1.55}
+.mstk{margin-top:7px;padding-top:6px;border-top:1px dashed #cbd5e1}
+.mstk-t{font-size:10px;color:#94a3b8;display:block;margin-bottom:4px}
+.scs{display:flex;flex-wrap:wrap;gap:4px}
+.sc{font-size:10.5px;color:#0f172a;background:#fff;border:1px solid #e2e8f0;border-radius:5px;padding:1px 6px;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
+.bd{font-style:normal;font-size:9px;background:#0d9488;color:#fff;border-radius:3px;padding:0 2px;line-height:1.35}
+.mrisk{margin-top:6px;background:#fef2f2;border-left:3px solid #dc2626;border-radius:4px;padding:5px 7px;font-size:10.5px;color:#991b1b;line-height:1.5}
+.legend{font-size:9.8px;color:#94a3b8;margin-top:9px;border-top:1px dashed #cbd5e1;padding-top:6px;line-height:1.5}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.kpi{background:#f8fafc;border:1px solid #e2e8f0;border-top:3px solid #0d9488;border-radius:8px;padding:9px 10px}
+.kpi-l{font-size:10.2px;color:#64748b;line-height:1.35;min-height:26px}
+.kpi-v{font-size:17px;font-weight:800;margin:3px 0 2px;letter-spacing:-.5px}
+.kpi-n{font-size:9.8px;color:#64748b;line-height:1.4}
+.bar{margin-bottom:9px}
+.bar-l{display:flex;justify-content:space-between;font-size:10.5px;color:#334155;margin-bottom:3px;gap:8px}
+.bar-l strong{white-space:nowrap}
+.bar-bg{background:#e2e8f0;height:10px;border-radius:5px;overflow:hidden}
+.bar-f{height:100%;border-radius:5px}
+.h3s{font-size:12px;color:#0f172a;margin:2px 0 8px;padding-left:8px;border-left:3px solid #0d9488}
+table.rng{width:100%;border-collapse:collapse;font-size:10.6px}
+table.rng th{background:#0f172a;color:#fff;padding:6px;text-align:left;font-weight:600;white-space:nowrap}
+table.rng td{padding:6px;border-bottom:1px solid #eef2f7;vertical-align:top}
+.r-name{font-weight:700;white-space:nowrap}
+.r-mid{color:#0f766e;font-weight:600}
+.r-risk{color:#991b1b}
+.step{border:1px solid #99f6e4;border-radius:9px;padding:9px 10px}
+.step h4{font-size:11.8px;color:#115e59;margin-bottom:3px}
+.step p{font-size:10.8px;color:#334155;line-height:1.5}
+.down{text-align:center;color:#0d9488;font-size:17px;font-weight:800;line-height:1.25;margin:2px 0}
+.chain{margin-bottom:14px}
+.chain-t{font-size:11.5px;color:#0f172a;font-weight:700;margin-bottom:7px;background:#f0fdfa;border-radius:6px;padding:6px 9px}
+.r3{background:#fef2f2;border-left:3px solid #dc2626;border-radius:5px;padding:7px 9px;margin-bottom:7px}
+.r3 b{display:block;font-size:11px;color:#991b1b;margin-bottom:2px}
+.r3 span{font-size:10.6px;color:#7f1d1d;line-height:1.5}
+.mfoot{border-top:1px dashed #cbd5e1;padding-top:7px;margin-top:10px;font-size:9.5px;color:#94a3b8;line-height:1.55;display:flex;flex-direction:column;gap:2px}
+@media print{body{background:#fff;padding:0}.mpage{box-shadow:none;border-radius:0;max-width:none;margin:0;page-break-after:always}}
+</style></head><body>
+<div class="mpage">
+  <div class="mhead">
+    <h1>今日新增主线：机器人数据卡点、算力放量、稀土反内卷、mRNA 突破</h1>
+    <span class="tag">第 1 / 3 屏｜科技主线</span>
+    <div class="sub">12/25 · 单列流式阅读</div>
+  </div>
+  <div class="cards">
+<div class="mcard" style="border-top-color:#dc2626">
+  <div class="mcard-h"><span class="mno" style="background:#dc2626">1</span><h3>人形机器人与物理 AI</h3></div>
+  <p class="mtone">瓶颈从模型移到真机数据，先赚钱的是卖数据的。</p>
+  <p class="mbody">Q4 约 2 万台、2026 年国内产量有望破 10 万台；执行器占成本 50%—60%。真机数据距 1000 万小时门槛差 20 倍，月之暗面自建团队采数据。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>安培龙<i class='bd'>四星</i></span><span class='sc'>峰昭科技<i class='bd'>四星</i></span><span class='sc'>经纬恒润-W</span><span class='sc'>凌云光</span></div></div>
+  <div class="mrisk"><b>风险：</b>短期偏主题、消息难验证、情绪波动大；中证机器人指数处历史约 44% 分位。</div>
+</div>
+<div class="mcard" style="border-top-color:#0ea5e9">
+  <div class="mcard-h"><span class="mno" style="background:#0ea5e9">2</span><h3>算力、昇腾超节点与 AI 应用</h3></div>
+  <p class="mtone">自主可控跑通验证，算力看昇腾放量，应用看 Work Agent 的空间。</p>
+  <p class="mbody">950 DT 明年 Q1 小批、H2 高峰，超节点渗透率有望超 50%，柜内互联转光 NPO。Agent 调用价一年从 0.88 降至 0.14 美元，价格与成本在赛跑。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>超聚变</span><span class='sc'>盛合晶微</span><span class='sc'>长电科技</span><span class='sc'>深南电路</span></div></div>
+  <div class="mrisk"><b>风险：</b>远期海外出口管制；华为自研 HBM（64 通道、4096bit、5 层混合键合）兑现节奏待观察。</div>
+</div>
+<div class="mcard" style="border-top-color:#d97706">
+  <div class="mcard-h"><span class="mno" style="background:#d97706">3</span><h3>稀土永磁</h3></div>
+  <p class="mtone">供给端反内卷、需求端机器人共振，价格中枢维持强势。</p>
+  <p class="mbody">供给端指标控制 + 进口矿与回收回落，策略由压价换份额转向收缩供给提价；需求端由人形机器人投融资直接拉动。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>正海磁材</span><span class='sc'>金力永磁</span><span class='sc'>宁波韵升</span></div></div>
+  <div class="mrisk"><b>风险：</b>标的稀缺、弹性集中，板块内部分化大。</div>
+</div>
+<div class="mcard" style="border-top-color:#7c3aed">
+  <div class="mcard-h"><span class="mno" style="background:#7c3aed">4</span><h3>创新药与 mRNA 疗法</h3></div>
+  <p class="mtone">治疗性应用打开长期空间，递送技术才是真壁垒。</p>
+  <p class="mbody">预防性疫苗最成熟、肿瘤疫苗 III 期阳性、罕见病酶替代进注册性研究、in vivo CAR-T 完成概念验证。递送技术是核心壁垒。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>义翘神州</span><span class='sc'>百普赛斯</span><span class='sc'>万邦医药</span></div></div>
+  <div class="mrisk"><b>风险：</b>国内标的更多是原料酶、试剂与 CRO 配套，直接受益弹性有限。</div>
+</div>
+  </div>
+</div>
+<div class="mpage">
+  <div class="mhead">
+    <h1>涨价与周期：煤破 1100、锂回 9 万、滚装船租金翻倍、机械十倍</h1>
+    <span class="tag">第 2 / 3 屏｜涨价链</span>
+    <div class="sub">12/25 · 单列流式阅读</div>
+  </div>
+  <div class="cards">
+<div class="mcard" style="border-top-color:#059669">
+  <div class="mcard-h"><span class="mno" style="background:#059669">1</span><h3>煤炭与电力设备（电新）</h3></div>
+  <p class="mtone">迎峰度冬煤电双改善，2027 特高压核准大年撑估值修复。</p>
+  <p class="mbody">煤价破 1100、火电发电量由降转增 2.9%；广东长协中枢约 460 元带动火电利润。电新估值近 5 年低位，特高压招标已超去年全年。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>太有能源</span><span class='sc'>华电能源</span><span class='sc'>佳电股份<i class='bd'>核电</i></span><span class='sc'>平高电气</span></div></div>
+  <div class="mrisk"><b>风险：</b>宏观波动影响用电增速；政策落地节奏。</div>
+</div>
+<div class="mcard" style="border-top-color:#0891b2">
+  <div class="mcard-h"><span class="mno" style="background:#0891b2">2</span><h3>锂矿与固态电池</h3></div>
+  <p class="mtone">全行业低库存，补库会放大价格弹性。</p>
+  <p class="mbody">重卡加单验证低库存，龙头排产上修至 250—280；仓单降至 8000 多吨。津巴布韦 1/1 出口禁令谈判是供给变量。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>当升科技</span><span class='sc'>永兴材料</span><span class='sc'>松井股份</span><span class='sc'>华友钴业</span></div></div>
+  <div class="mrisk"><b>风险：</b>政策落地节奏；高频数据一旦不达预期，价格弹性反向。</div>
+</div>
+<div class="mcard" style="border-top-color:#4f46e5">
+  <div class="mcard-h"><span class="mno" style="background:#4f46e5">3</span><h3>航运、化工与机械周期红利</h3></div>
+  <p class="mtone">滚装船租金暴涨，机械估值仅十倍出头具红利价值。</p>
+  <p class="mbody">滚装船租金一年翻倍至 10 万美元/天，中远海特 2026—2028 股息率 4.8%—5.8%。机械龙头仅十倍出头，挖机销量 +16%、排产到明年 Q2。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>中远海特</span><span class='sc'>浙江鼎力</span><span class='sc'>新和成<i class='bd'>涨价</i></span><span class='sc'>博源化工</span></div></div>
+  <div class="mrisk"><b>风险：</b>宏观波动、地缘冲突、汽车与风电出口不及预期。</div>
+</div>
+<div class="mcard" style="border-top-color:#be185d">
+  <div class="mcard-h"><span class="mno" style="background:#be185d">4</span><h3>汽车与家电</h3></div>
+  <p class="mtone">内冷外热分化，白电红利属性凸显配置价值。</p>
+  <p class="mbody">汽车内冷外热：零售降 20%+ 但出口增 70%+，出口退税 4/1 起由 13% 降至 9%。家电靠白电股息率（多超 4%）与热泵、3D 打印、NAS 低渗透品类。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>比亚迪</span><span class='sc'>中国重汽</span><span class='sc'>银轮股份</span><span class='sc'>创想三维</span></div></div>
+  <div class="mrisk"><b>风险：</b>本地化建厂初期压制盈利；白电更多靠股息率支撑估值。</div>
+</div>
+  </div>
+</div>
+<div class="mpage">
+  <div class="mhead">
+    <h1>低位与红利：军工订单窗口、地产模式切换、股债金 22/69/9</h1>
+    <span class="tag">第 3 / 3 屏｜低位与宏观</span>
+    <div class="sub">12/25 · 单列流式阅读</div>
+  </div>
+  <div class="cards">
+<div class="mcard" style="border-top-color:#ca8a04">
+  <div class="mcard-h"><span class="mno" style="background:#ca8a04">1</span><h3>军工与航空航天防务</h3></div>
+  <p class="mtone">基本面筑底、筹码干净，订单落地窗口就在当下到明年 2—3 月。</p>
+  <p class="mbody">十四五完成率仅 40%—50%，十五五若升至 70%—100% 即是增量。军工跌幅居前、配置近五年低位，订单窗口到明年 2—3 月。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>航发科技</span><span class='sc'>航天南湖</span><span class='sc'>国科军工</span><span class='sc'>中航成飞</span></div></div>
+  <div class="mrisk"><b>风险：</b>三季报修复节奏仍有短期波动；内需三条线（数据链信息化、智能化无人装备、精确打击）分化明显。</div>
+</div>
+<div class="mcard" style="border-top-color:#0f766e">
+  <div class="mcard-h"><span class="mno" style="background:#0f766e">2</span><h3>房地产与大消费</h3></div>
+  <p class="mtone">模式不可逆转向现房销售与存量运营，现金流回正拉长。</p>
+  <p class="mbody">项目 IRR 从 26.7% 降到 5%、现金流回正延长至约 10 个季度；2027 年销售 6.5 亿平、二手房占比升至 55%。颐海国际第三方占比 71%、股息率约 6%—7%。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>保利发展</span><span class='sc'>华润万象生活</span><span class='sc'>建发国际</span><span class='sc'>颐海国际</span></div></div>
+  <div class="mrisk"><b>风险：</b>政策力度与时点不确定；地产链现金流压力。</div>
+</div>
+<div class="mcard" style="border-top-color:#6d28d9">
+  <div class="mcard-h"><span class="mno" style="background:#6d28d9">3</span><h3>宏观策略与大类资产</h3></div>
+  <p class="mtone">美元先强后弱，春季躁动或推迟至春节后。</p>
+  <p class="mbody">股票 22% / 债券 69% / 黄金 9%，春节前后股票或调 25%。美联储拐点大概率上半年，国内政策加码大概率下半年；转债溢价率 80%—90% 分位偏高。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>山金国际<i class='bd'>黄金</i></span></div></div>
+  <div class="mrisk"><b>风险：</b>转债中位数价格约 121 元、溢价率 80%—90% 分位偏高，机构年底砍敞口；低等级信用债与中小租赁公司尾部风险未出清。</div>
+</div>
+  </div>
+</div>
+</body></html>
