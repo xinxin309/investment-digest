@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1228 手机竖版信息图</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-text-size-adjust:100%}
+body{background:#eef1f6;color:#1e293b;font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;padding:10px 10px 24px;word-break:keep-all;overflow-wrap:break-word}
+.mpage{background:#fff;border-radius:14px;padding:14px 13px 12px;margin:0 auto 12px;max-width:520px;box-shadow:0 2px 10px rgba(15,23,42,.07);display:flex;flex-direction:column}
+.mhead{border-bottom:3px solid #0d9488;padding-bottom:8px;margin-bottom:12px}
+.mhead h1{font-size:15.5px;color:#0f172a;line-height:1.4}
+.mhead .tag{display:inline-block;margin-top:5px;background:#ccfbf1;color:#0f766e;font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:999px}
+.mhead .sub{font-size:10.5px;color:#64748b;margin-top:5px}
+.cards{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:560px){.cards{grid-template-columns:1fr 1fr}}
+.mcard{background:#f8fafc;border:1px solid #e2e8f0;border-top:3px solid #0d9488;border-radius:10px;padding:10px 11px}
+.mcard-h{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.mno{color:#fff;font-size:10.5px;width:17px;height:17px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 auto}
+.mcard-h h3{font-size:12.8px;color:#0f172a;line-height:1.35}
+.mtone{font-size:11px;color:#0f766e;font-weight:700;margin-bottom:5px}
+.mbody{font-size:11.2px;color:#334155;line-height:1.55}
+.mstk{margin-top:7px;padding-top:6px;border-top:1px dashed #cbd5e1}
+.mstk-t{font-size:10px;color:#94a3b8;display:block;margin-bottom:4px}
+.scs{display:flex;flex-wrap:wrap;gap:4px}
+.sc{font-size:10.5px;color:#0f172a;background:#fff;border:1px solid #e2e8f0;border-radius:5px;padding:1px 6px;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
+.bd{font-style:normal;font-size:9px;background:#0d9488;color:#fff;border-radius:3px;padding:0 2px;line-height:1.35}
+.mrisk{margin-top:6px;background:#fef2f2;border-left:3px solid #dc2626;border-radius:4px;padding:5px 7px;font-size:10.5px;color:#991b1b;line-height:1.5}
+.legend{font-size:9.8px;color:#94a3b8;margin-top:9px;border-top:1px dashed #cbd5e1;padding-top:6px;line-height:1.5}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.kpi{background:#f8fafc;border:1px solid #e2e8f0;border-top:3px solid #0d9488;border-radius:8px;padding:9px 10px}
+.kpi-l{font-size:10.2px;color:#64748b;line-height:1.35;min-height:26px}
+.kpi-v{font-size:17px;font-weight:800;margin:3px 0 2px;letter-spacing:-.5px}
+.kpi-n{font-size:9.8px;color:#64748b;line-height:1.4}
+.bar{margin-bottom:9px}
+.bar-l{display:flex;justify-content:space-between;font-size:10.5px;color:#334155;margin-bottom:3px;gap:8px}
+.bar-l strong{white-space:nowrap}
+.bar-bg{background:#e2e8f0;height:10px;border-radius:5px;overflow:hidden}
+.bar-f{height:100%;border-radius:5px}
+.h3s{font-size:12px;color:#0f172a;margin:2px 0 8px;padding-left:8px;border-left:3px solid #0d9488}
+table.rng{width:100%;border-collapse:collapse;font-size:10.6px}
+table.rng th{background:#0f172a;color:#fff;padding:6px;text-align:left;font-weight:600;white-space:nowrap}
+table.rng td{padding:6px;border-bottom:1px solid #eef2f7;vertical-align:top}
+.r-name{font-weight:700;white-space:nowrap}
+.r-mid{color:#0f766e;font-weight:600}
+.r-risk{color:#991b1b}
+.step{border:1px solid #99f6e4;border-radius:9px;padding:9px 10px}
+.step h4{font-size:11.8px;color:#115e59;margin-bottom:3px}
+.step p{font-size:10.8px;color:#334155;line-height:1.5}
+.down{text-align:center;color:#0d9488;font-size:17px;font-weight:800;line-height:1.25;margin:2px 0}
+.chain{margin-bottom:14px}
+.chain-t{font-size:11.5px;color:#0f172a;font-weight:700;margin-bottom:7px;background:#f0fdfa;border-radius:6px;padding:6px 9px}
+.r3{background:#fef2f2;border-left:3px solid #dc2626;border-radius:5px;padding:7px 9px;margin-bottom:7px}
+.r3 b{display:block;font-size:11px;color:#991b1b;margin-bottom:2px}
+.r3 span{font-size:10.6px;color:#7f1d1d;line-height:1.5}
+.mfoot{border-top:1px dashed #cbd5e1;padding-top:7px;margin-top:10px;font-size:9.5px;color:#94a3b8;line-height:1.55;display:flex;flex-direction:column;gap:2px}
+@media print{body{background:#fff;padding:0}.mpage{box-shadow:none;border-radius:0;max-width:none;margin:0;page-break-after:always}}
+</style></head><body>
+<div class="mpage">
+  <div class="mhead">
+    <h1>科技：AI 攻击引爆安全重估、国产 CPU 最确定、NPO 卡在 DFAU</h1>
+    <span class="tag">第 1 / 3 屏｜安全与算力</span>
+    <div class="sub">12/28 · 单列流式阅读</div>
+  </div>
+  <div class="cards">
+<div class="mcard" style="border-top-color:#dc2626">
+  <div class="mcard-h"><span class="mno" style="background:#dc2626">1</span><h3>网络安全、PQC 与金融 AI / 全栈信创</h3></div>
+  <p class="mtone">AI 把攻防成本彻底改写，安全从合规支出变成风险对冲。</p>
+  <p class="mbody">AI 攻击金融首例落地：50 多家支付机构银企端口被入侵。安全从合规成本转为风险价值保护，2027 全球支出 3619 亿美元（+12.4%），PQC 目标提前至 2027 年底。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>深信服</span><span class='sc'>天融信</span><span class='sc'>格尔软件</span><span class='sc'>国投智能</span></div></div>
+  <div class="mrisk"><b>风险：</b>需求兑现节奏与政策迁移进度不确定；PQC 短期主题属性强于业绩属性，估值先行、业绩后至。</div>
+</div>
+<div class="mcard" style="border-top-color:#ca8a04">
+  <div class="mcard-h"><span class="mno" style="background:#ca8a04">2</span><h3>国产算力芯片、CPU、存储与半导体设备材料</h3></div>
+  <p class="mtone">国产 CPU 是确定性最强的一环，DCU 则要盯成本赛跑。</p>
+  <p class="mbody">国产 CPU 确定性最强：海光 5 号规划 256 核/2000 线程切入腾讯。昆仑芯 2026 出货约 26 万卡。存储涨幅收窄是长协上限所致，非需求转弱。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>海光信息</span><span class='sc'>寒武纪</span><span class='sc'>西安奕材-U</span><span class='sc'>高德红外</span></div></div>
+  <div class="mrisk"><b>风险：</b>管制升级与设备维保受限；SpaceX 传采购约 2500 亿美元英伟达芯片（占其营收近 1/3）带来客户集中及约 8% 融资成本，明年 Q2 或有重新谈价。</div>
+</div>
+<div class="mcard" style="border-top-color:#0ea5e9">
+  <div class="mcard-h"><span class="mno" style="background:#0ea5e9">3</span><h3>光通信、CPO/NPO、6G 与算力基础设施</h3></div>
+  <p class="mtone">NPO 先落地，CPO 慢半拍，真正卡点在 DFAU 良率。</p>
+  <p class="mbody">NPO 2027 年 6 月量产、CPO 2028 年起量。二代 DFAU 是最大卡点（单只约 1500 元、良率低）。NPO 预期从 1000 万套下修至 500-800 万套，量增价减。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>中际旭创</span><span class='sc'>天孚通信</span><span class='sc'>猎奇智能</span><span class='sc'>新易盛</span></div></div>
+  <div class="mrisk"><b>风险：</b>NPO 市场预期下修；良率爬坡不确定；6G 商用要等 2030 年，短期业绩贡献有限。</div>
+</div>
+  </div>
+</div>
+<div class="mpage">
+  <div class="mhead">
+    <h1>制造与资源：刀具涨价先兑现、固态看设备、煤价被低估</h1>
+    <span class="tag">第 2 / 3 屏｜制造与资源</span>
+    <div class="sub">12/28 · 单列流式阅读</div>
+  </div>
+  <div class="cards">
+<div class="mcard" style="border-top-color:#9333ea">
+  <div class="mcard-h"><span class="mno" style="background:#9333ea">1</span><h3>人形机器人、具身智能与自动驾驶</h3></div>
+  <p class="mtone">产能跟不上算法，先涨价的是刀具和齿轮。</p>
+  <p class="mbody">2026 年国内产量预计破 10 万台，占全球九成以上。硬件产能滞后于算法：齿轮/谐波刀具涨价 20%、排单 4-6 个月。单台 Optimus 需 3.5kg 钕铁硼。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>北特科技</span><span class='sc'>恒锋工具</span><span class='sc'>正海磁材</span><span class='sc'>绿的谐波</span></div></div>
+  <div class="mrisk"><b>风险：</b>部分标的估值过高（北特科技 2026E PE 178 倍）；灵巧手北美供不应求被视作「人形机器人中的 HBM」，但量产一致性尚未验证。</div>
+</div>
+<div class="mcard" style="border-top-color:#059669">
+  <div class="mcard-h"><span class="mno" style="background:#059669">2</span><h3>固态电池、可控核聚变与电力设备</h3></div>
+  <p class="mtone">设备先行、材料分化，兑现顺序比故事重要。</p>
+  <p class="mbody">固态电池兑现顺序＝设备→材料→电芯→整车，2027H1 规模化产线招标。美国 14421 号细则风险释放：69kV+ 表后 BTM 不纳入规管，表后数据中心供配电风险下降。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>莱尔科技</span><span class='sc'>纽泰格</span><span class='sc'>海科新源</span><span class='sc'>龙蟠科技</span></div></div>
+  <div class="mrisk"><b>风险：</b>固态电池与核聚变商业化进度不及预期；美国审查风险未完全消除，出海弹性打折扣。</div>
+</div>
+<div class="mcard" style="border-top-color:#b45309">
+  <div class="mcard-h"><span class="mno" style="background:#b45309">3</span><h3>稀土磁材、黄金、煤炭与深海海工</h3></div>
+  <p class="mtone">稀土有缺口、煤炭被低估、黄金等加息结束。</p>
+  <p class="mbody">稀土 2027 年缺口约 4480 吨、价格 70 万高位震荡。煤价 1109 元 vs 股价按 850-860 元定价＝低估。黄金等 2027 加息结束，黄金股 PE 已降至约 10 倍。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>北方稀土</span><span class='sc'>中国神华</span><span class='sc'>兖矿能源</span><span class='sc'>金力永磁</span></div></div>
+  <div class="mrisk"><b>风险：</b>稀土 70 万左右高位震荡的假设依赖缺口兑现；煤炭属「巩固中枢」年（中枢 850-900 元/吨），弹性有限；稀土机器人增量（远期 500 万台对应约 6000 吨氧化镨钕、仅占需求 5%）不足以单独支撑价格。</div>
+</div>
+  </div>
+</div>
+<div class="mpage">
+  <div class="mhead">
+    <h1>消费与宏观：贝塔结束找阿尔法、地量后还有 25-36 天</h1>
+    <span class="tag">第 3 / 3 屏｜消费与宏观</span>
+    <div class="sub">12/28 · 单列流式阅读</div>
+  </div>
+  <div class="cards">
+<div class="mcard" style="border-top-color:#db2777">
+  <div class="mcard-h"><span class="mno" style="background:#db2777">1</span><h3>大消费、医药、教育与地产 / 基建 / 银行</h3></div>
+  <p class="mtone">板块贝塔结束，剩下的是阿尔法与成本改善。</p>
+  <p class="mbody">消费 2027 必选强于可选，成本高位回落利于 Q2 后利润。建筑央企 PB 仅 1.3% 分位。摩托车出口欧洲均价是整体的 2 倍。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>隆鑫通用</span><span class='sc'>金达威</span><span class='sc'>药石科技</span><span class='sc'>安琪酵母</span></div></div>
+  <div class="mrisk"><b>风险：</b>消费拥挤度处高位；山鹰国际再发退市警示虽促造纸供给出清，本身也是风险信号；生猪明年 Q1 价跌、Q2 后才验证弹性。</div>
+</div>
+<div class="mcard" style="border-top-color:#475569">
+  <div class="mcard-h"><span class="mno" style="background:#475569">2</span><h3>宏观、A 股 / 港股策略与跨年节奏</h3></div>
+  <p class="mtone">地量之后还有探底，但支撑也已经不远。</p>
+  <p class="mbody">12/24 成交 11982.7 亿创 250 日新低，地量后或续探 25-36 日。ETF 本周净流入 795 亿托底。跨年 9/10 次开年首 5 日放量，中位 +24.5%。本板块无个股推荐，仅列工具。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>中证红利</span><span class='sc'>沪深300ETF</span><span class='sc'>火电 </span></div></div>
+  <div class="mrisk"><b>风险：</b>成交量持续低迷压制指数趋势；科技抱团筹码「双爆」需时间消化；强美元属「买预期」，明年年初或「卖事实」转弱（美新屋/成屋销售创近年低点），但市场定价 1 月加息概率 85%、花旗预计 6 月起降息 3 次，分歧巨大。</div>
+</div>
+  </div>
+</div>
+</body></html>
