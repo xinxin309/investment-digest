@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1229 龙龙版</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#eef1f6;color:#0f172a;font-family:"Microsoft YaHei","PingFang SC",sans-serif;padding:20px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto}
+.top{background:#0f172a;color:#fff;border-radius:14px;padding:20px 22px;margin-bottom:16px}
+.top h1{font-size:20px;letter-spacing:.5px}
+.top h1 span{color:#5eead4}
+.top .day{font-size:12px;color:#94a3b8;margin-top:4px}
+.digest{margin-top:12px;background:rgba(94,234,212,.1);border-left:3px solid #5eead4;border-radius:6px;padding:10px 12px;font-size:13.5px;color:#e2e8f0}
+.tags{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{background:#1e293b;color:#5eead4;font-size:11.5px;padding:3px 10px;border-radius:999px;border:1px solid #334155}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.ll-card{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 2px 10px rgba(15,23,42,.06);border-top:3px solid #0d9488;display:flex;flex-direction:column}
+.ll-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.ll-no{background:#0d9488;color:#fff;font-size:12px;width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-weight:700}
+.ll-head h3{font-size:14.5px;color:#0f172a}
+.ll-tone{font-size:12.5px;color:#0f766e;font-weight:600;margin-bottom:8px}
+.ll-nodes{list-style:none;display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.ll-nodes li{font-size:12.5px;color:#334155;padding-left:12px;position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ll-nodes li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:#0d9488}
+.ll-risk{font-size:11.5px;color:#991b1b;background:#fef2f2;border-left:3px solid #dc2626;border-radius:4px;padding:5px 8px;margin-bottom:8px}
+.ll-top{font-size:11.5px;color:#475569;background:#f1f5f9;border-radius:4px;padding:5px 8px;margin-top:auto}
+.ll-top b,.ll-risk b{font-weight:700}
+.foot{text-align:center;font-size:11px;color:#94a3b8;padding:16px 0 4px}
+
+.wkbox{margin:0 0 12px;padding:11px 13px 12px;border-left:3px solid #6366f1;background:#f5f7ff;border-radius:0 7px 7px 0}
+.wkbox h4{font-size:12px;font-weight:700;color:#4338ca;margin:0 0 7px;letter-spacing:.6px}
+.wkbox h4::after{content:"  近一周板块进展与判断变化";font-size:10.5px;font-weight:500;color:#818cf8;letter-spacing:0}
+.wkbox ul.pts li{color:#374151;font-size:12.6px}
+.wkbox ul.pts li::before{background:#6366f1}
+.wkbox .pt-lead{font-size:12.6px;line-height:1.62;color:#312e81;font-weight:600;margin:0 0 5px}
+.ll-wk{margin:0 0 9px;padding:8px 10px;border-left:3px solid #6366f1;background:#f5f7ff;border-radius:0 6px 6px 0;font-size:12.3px;line-height:1.62;color:#334155}
+.ll-wk b{color:#4338ca;font-weight:700}
+@media(max-width:640px){.wkbox{padding:9px 10px 10px}.wkbox ul.pts li{font-size:12.2px}}
+</style></head><body><div class="wrap">
+<div class="top">
+  <h1>2026-12-29 <span>龙龙版</span>｜九大板块速查</h1>
+  <div class="day">周二 · 1229 产业研究汇编 9 大板块</div>
+  <div class="digest">12/29 期汇编共 9 大板块，行情口径截至 12/28：12/24 成交 1.198 万亿创双创 250 日地量，周一成交逼近 1.1 万亿、跌停 45 家、连板高度降至 3 板，2016 年来四轮地量后三轮续探 25-36 日。这一期真正的变化是——稀土被按历史 1/2-1/3 的 PE 定价、保险新规把 5.15% 股息率的建材变成制度性买盘、灵巧手 10 万元售价困在 30% 良率，而 AI 让攻击一家金融机构的成本降到 30 美元。</div>
+  <div class="tags"><span class="tag">12/28 成交逼近 1.1 万亿</span><span class="tag">稀土 PE 仅历史 1/3</span><span class="tag">保险新规 2027/1/1</span><span class="tag">灵巧手良率 30%</span></div>
+</div>
+<div class="grid">
+<section class="ll-card" style="border-top-color:#dc2626">
+  <div class="ll-head"><span class="ll-no" style="background:#dc2626">一</span><h3>人形机器人、具身智能、灵巧手与设备端</h3></div>
+  <p class="ll-tone">产能跟不上算法，卡点在机床与良率，不在模型。</p>
+  <ul class="ll-nodes"><li>蚂蚁灵波 60 亿元 A 轮；宇树 12/28 全开源 Dex5-S（22 自由度/620g）</li><li>特斯拉 V3 周产 1000+ 台，但谐波全球有效产能约 500 万台</li><li>灵巧手售价 10 万、成本 <2 万，困在良率仅 30%</li></ul>
+  <p class="ll-wk"><b>一周变化：</b>上期结论是「先涨价的是刀具和齿轮」，本期换成「卡点在机床与良率」：谐波产能上限 500 万台、丝杠磨床 6 亿/百万套，灵巧手 10 万售价困在 30% 良率。</p>
+  <p class="ll-risk"><b>风险：</b>良率与寿命制约盈利；模型成功率与成本打平存在「不可能三角」；市场竞争加剧与技术路线变更；部分标的估值已高。</p>
+  <p class="ll-top"><b>标的：</b>精锻科技 · 正海磁材 · 凌云光 · 埃夫特</p>
+</section>
+<section class="ll-card" style="border-top-color:#ca8a04">
+  <div class="ll-head"><span class="ll-no" style="background:#ca8a04">二</span><h3>AI 算力硬件、光通信、电子布、CoPoS 玻璃基板与存储/端侧</h3></div>
+  <p class="ll-tone">被错杀的是电子布，被高估的是存储，CoPoS 要等 2027。</p>
+  <ul class="ll-nodes"><li>Astra→Ada 让算力弹性或增 3-4 倍，机柜 120kW → 227kW（+90%）</li><li>特种电子布 2026/27 缺口 1630 万/1400 万米，指数已回撤约 70%</li><li>SK 海力士投产 8 层 32GB HBM4E，存储指数涨超 5 倍后腰斩</li></ul>
+  <p class="ll-wk"><b>一周变化：</b>上期主线是国产 CPU 与 DCU 成本赛跑，本期扩到 CoPoS 玻璃基板与电子布缺口：特种电子布 2026/27 缺口 1630 万/1400 万米，而指数已回撤约 70%。</p>
+  <p class="ll-risk"><b>风险：</b>管制细则落地及数据中心审批延迟；北美云厂资本开支与 FCF 压力；AI 业绩增速顶或已现；存储价格剧烈波动；电子布产能释放与贸易摩擦。</p>
+  <p class="ll-top"><b>标的：</b>中材科技 · 立讯精密 · TCL中环 · 宝明科技</p>
+</section>
+<section class="ll-card" style="border-top-color:#0ea5e9">
+  <div class="ll-head"><span class="ll-no" style="background:#0ea5e9">三</span><h3>网络安全、AI 安全、抗量子密码（PQC）与灾备/金融 IT</h3></div>
+  <p class="ll-tone">密码没被破，代码被改了——攻击成本降到 30 美元。</p>
+  <ul class="ll-nodes"><li>事件本质是银企前置机暴露公网被 AI 改代码划款（密码未破、代码被改）</li><li>X-AS 框架 5 天攻击 25 家金融机构、成本仅 30 美元</li><li>美 2027/1 起新采购设备须支持抗量子，国内 2027/6 完成首轮评估</li></ul>
+  <p class="ll-wk"><b>一周变化：</b>上期是「支付机构端口被入侵」的事件定性，本期给出机制与成本：前置机暴露公网被 AI 改代码盗用私钥划款（密码未破、代码被改），X-AS 5 天攻击 25 家机构、成本仅 30 美元。</p>
+  <p class="ll-risk"><b>风险：</b>短期炒作高开分化风险（建议不顶涨停追）；信息仅属业务交流，实际预算释放节奏待验证。</p>
+  <p class="ll-top"><b>标的：</b>网宿科技 · 中科江南 · 国芯科技 · 电科网安</p>
+</section>
+<section class="ll-card" style="border-top-color:#d97706">
+  <div class="ll-head"><span class="ll-no" style="background:#d97706">四</span><h3>稀土磁材、贵金属、工业/能源金属与煤炭/化工</h3></div>
+  <p class="ll-tone">稀土双击＝估值修复＋缺口；煤价破 1100 但已不驱动股价。</p>
+  <ul class="ll-nodes"><li>稀土 PE 20x/30x/10x+，为历史正常 1/2-1/3，修复空间 50%-100%</li><li>镨钕有望从 70 万升至 80 万/吨，2027 年缺口 4480 吨</li><li>秦皇岛 5500K 破 1100 元/吨，但过 900 元后股价已不跟煤价</li></ul>
+  <p class="ll-wk"><b>一周变化：</b>上期看煤价 1109 元被按 850 定价的低估，本期改为「煤价破 1100 已非股价驱动、改盯 1/31 前 Q4 预告」；稀土则由「缺口」升级为估值修复 50%-100% 的双击。</p>
+  <p class="ll-risk"><b>风险：</b>美 Q1 通胀扩散引发加息超预期与最后一跌；中央直接保供干预煤价；油价与汇率扰动化工；锂津巴布韦禁矿预期松动；铜铝关税虹吸消退回调。</p>
+  <p class="ll-top"><b>标的：</b>中国稀土 · 中稀有色 · 北方稀土 · 中煤能源</p>
+</section>
+<section class="ll-card" style="border-top-color:#7c3aed">
+  <div class="ll-head"><span class="ll-no" style="background:#7c3aed">五</span><h3>商业航天、商用航空发动机、军贸与低空经济</h3></div>
+  <p class="ll-tone">二级回收把发射变成「按次数摊薄」，经济性拐点提前。</p>
+  <ul class="ll-nodes"><li>星舰一二级全复用（按 50 次）BOM 压至约 4%，传统仅回收一级为 20%-30%</li><li>2026 年国内发射 99 次、携星近 600 颗，运力 +30%+</li><li>2027 年商业火箭发射或超 50 次，可复用火箭 Q2 掌握商用</li></ul>
+  <p class="ll-wk"><b>一周变化：</b>本期新增板块：星舰二级回收成功，一二级全复用（50 次）可把 BOM 压到 4% 以内，2027 年商业火箭发射或超 50 次并成为 IPO 大年。</p>
+  <p class="ll-risk"><b>风险：</b>航发技术研发风险；可复用火箭入轨验证进度；订单交付与宏观扰动。</p>
+  <p class="ll-top"><b>标的：</b>航亚科技 · 中航西飞 · 四川九洲 · 中科星图</p>
+</section>
+<section class="ll-card" style="border-top-color:#0891b2">
+  <div class="ll-head"><span class="ll-no" style="background:#0891b2">六</span><h3>创新药（BD→卖药出海 2.0）与脑机接口</h3></div>
+  <p class="ll-tone">估值锚从首付款切到销售峰值，等于同一批管线被重估三倍。</p>
+  <ul class="ll-nodes"><li>估值锚从 BD 首付款（PS 1x）切到卖药出海（PS 3x）</li><li>2025 年美国专利药支出 7040 亿美元，中国占全球 BD 一半以上</li><li>博睿康挂网价 47 万、已销 13 套；植入式价格望降至 10-30 万</li></ul>
+  <p class="ll-wk"><b>一周变化：</b>本期拆出独立板块：创新药估值锚由 BD 首付款（PS 1x）切到卖药出海（PS 3x），等于同一批管线被重估三倍；脑机半侵入式已能收费（博睿康 47 万、销 13 套）。</p>
+  <p class="ll-risk"><b>风险：</b>临床成功率低（I 期→FDA 获批仅 7.9%）；脑机适应症选择与患者付费意愿待闭环；导入阶段上市公司收入贡献尚微。</p>
+  <p class="ll-top"><b>标的：</b>科伦博泰 · 康方生物 · 博睿康 · 百济神州</p>
+</section>
+<section class="ll-card" style="border-top-color:#be185d">
+  <div class="ll-head"><span class="ll-no" style="background:#be185d">七</span><h3>大消费（白酒/农业/社服/轻工/纺服/家电）与出海链</h3></div>
+  <p class="ll-tone">茅台不谈增长谈向 C，低基数下的同店转正更重要。</p>
+  <ul class="ll-nodes"><li>茅台定调向 C 转型：i 茅台 11 月改日常售卖成交超 1339 万单</li><li>飞天与精品约 1700 元、1935 回升至近 700 元</li><li>金饰消费较 21-23 年降 50%-60%，但 11-12 月同店增 20%+</li></ul>
+  <p class="ll-wk"><b>一周变化：</b>上期是「必选强于可选、成本回落」，本期换成茅台定调向 C 与低基数同店转正：金饰消费较 21-23 年降 50%-60%，但 11-12 月同店增 20%+。</p>
+  <p class="ll-risk"><b>风险：</b>消费整体缺乏强需求贝塔；生猪去化期短期业绩承压；海外汇率与贸易政策变动。</p>
+  <p class="ll-top"><b>标的：</b>贵州茅台 · 小商品城 · 德康/牧原 · 浙江鼎力</p>
+</section>
+<section class="ll-card" style="border-top-color:#4f46e5">
+  <div class="ll-head"><span class="ll-no" style="background:#4f46e5">八</span><h3>轨交、港口、建材红利与银行/地产</h3></div>
+  <p class="ll-tone">保险新规把 5.15% 股息率的建材变成制度性买盘。</p>
+  <ul class="ll-nodes"><li>保险新规 2027/1/1 施行：净投资收益覆盖率≥100%，只认票息与现金股息</li><li>建筑建材 PB 1.04x（15% 分位）、2027E 股息率 5.15%（利差 361bp）</li><li>港口海外多轮提价、国内 5 年未提，负债率 30%、现金流为净利 2.5 倍</li></ul>
+  <p class="ll-wk"><b>一周变化：</b>本期新拆板块：上期只说建筑央企 PB 处 1.3% 分位，本期给出制度性买盘——保险新规 2027/1/1 只认票息与现金股息，建材 5.15% 股息率对应利差 361bp。</p>
+  <p class="ll-risk"><b>风险：</b>银行息差与资产质量波动；地产与基建需求恢复偏慢。</p>
+  <p class="ll-top"><b>标的：</b>中信银行 · 江河集团 · 中国中车 · 招商局港口</p>
+</section>
+<section class="ll-card" style="border-top-color:#475569">
+  <div class="ll-head"><span class="ll-no" style="background:#475569">九</span><h3>宏观经济、A 股策略、量化择时、债市与大类资产</h3></div>
+  <p class="ll-tone">内部有底、外部有顶，春季躁动的窗口收窄到 1 月中下旬。</p>
+  <ul class="ll-nodes"><li>美 11 月核心 PCE 3.4%，1 月加息 25BP 概率 85%</li><li>12/24 成交 1.198 万亿（250 日地量），周一逼近 1.1 万亿、跌停 45 家</li><li>量化 T<0 且 Delta<0 处磨底期，股债利差 3.6%</li></ul>
+  <p class="ll-wk"><b>一周变化：</b>上期看 12/28 收盘 3553.67 与 ETF 托底，本期量化给出磨底坐标：T&lt;0 且 Delta&lt;0、股债利差 3.6%，春季躁动窗口收窄到 1 月中下旬。</p>
+  <p class="ll-risk"><b>风险：</b>美康波萧条+加息三周期共振向下；2027Q1-Q2 海外波动与衰退风险被低估；债市拥挤踩踏；A 股地量后不排除二次探底；商品铜/氧化铝偏空。</p>
+  <p class="ll-top"><b>标的：</b>红利低波 · 公用事业 · 长端国债 · 双低转债</p>
+</section>
+</div>
+<div class="foot">内容源自原材料整理，不构成投资建议</div>
+</div></body></html>
