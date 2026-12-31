@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1231 手机竖版信息图</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-text-size-adjust:100%}
+body{background:#eef1f6;color:#1e293b;font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;padding:10px 10px 24px;word-break:keep-all;overflow-wrap:break-word}
+.mpage{background:#fff;border-radius:14px;padding:14px 13px 12px;margin:0 auto 12px;max-width:520px;box-shadow:0 2px 10px rgba(15,23,42,.07);display:flex;flex-direction:column}
+.mhead{border-bottom:3px solid #0d9488;padding-bottom:8px;margin-bottom:12px}
+.mhead h1{font-size:15.5px;color:#0f172a;line-height:1.4}
+.mhead .tag{display:inline-block;margin-top:5px;background:#ccfbf1;color:#0f766e;font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:999px}
+.mhead .sub{font-size:10.5px;color:#64748b;margin-top:5px}
+.cards{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:560px){.cards{grid-template-columns:1fr 1fr}}
+.mcard{background:#f8fafc;border:1px solid #e2e8f0;border-top:3px solid #0d9488;border-radius:10px;padding:10px 11px}
+.mcard-h{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.mno{color:#fff;font-size:10.5px;width:17px;height:17px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 auto}
+.mcard-h h3{font-size:12.8px;color:#0f172a;line-height:1.35}
+.mtone{font-size:11px;color:#0f766e;font-weight:700;margin-bottom:5px}
+.mbody{font-size:11.2px;color:#334155;line-height:1.55}
+.mstk{margin-top:7px;padding-top:6px;border-top:1px dashed #cbd5e1}
+.mstk-t{font-size:10px;color:#94a3b8;display:block;margin-bottom:4px}
+.scs{display:flex;flex-wrap:wrap;gap:4px}
+.sc{font-size:10.5px;color:#0f172a;background:#fff;border:1px solid #e2e8f0;border-radius:5px;padding:1px 6px;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
+.bd{font-style:normal;font-size:9px;background:#0d9488;color:#fff;border-radius:3px;padding:0 2px;line-height:1.35}
+.mrisk{margin-top:6px;background:#fef2f2;border-left:3px solid #dc2626;border-radius:4px;padding:5px 7px;font-size:10.5px;color:#991b1b;line-height:1.5}
+.legend{font-size:9.8px;color:#94a3b8;margin-top:9px;border-top:1px dashed #cbd5e1;padding-top:6px;line-height:1.5}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.kpi{background:#f8fafc;border:1px solid #e2e8f0;border-top:3px solid #0d9488;border-radius:8px;padding:9px 10px}
+.kpi-l{font-size:10.2px;color:#64748b;line-height:1.35;min-height:26px}
+.kpi-v{font-size:17px;font-weight:800;margin:3px 0 2px;letter-spacing:-.5px}
+.kpi-n{font-size:9.8px;color:#64748b;line-height:1.4}
+.bar{margin-bottom:9px}
+.bar-l{display:flex;justify-content:space-between;font-size:10.5px;color:#334155;margin-bottom:3px;gap:8px}
+.bar-l strong{white-space:nowrap}
+.bar-bg{background:#e2e8f0;height:10px;border-radius:5px;overflow:hidden}
+.bar-f{height:100%;border-radius:5px}
+.h3s{font-size:12px;color:#0f172a;margin:2px 0 8px;padding-left:8px;border-left:3px solid #0d9488}
+table.rng{width:100%;border-collapse:collapse;font-size:10.6px}
+table.rng th{background:#0f172a;color:#fff;padding:6px;text-align:left;font-weight:600;white-space:nowrap}
+table.rng td{padding:6px;border-bottom:1px solid #eef2f7;vertical-align:top}
+.r-name{font-weight:700;white-space:nowrap}
+.r-mid{color:#0f766e;font-weight:600}
+.r-risk{color:#991b1b}
+.step{border:1px solid #99f6e4;border-radius:9px;padding:9px 10px}
+.step h4{font-size:11.8px;color:#115e59;margin-bottom:3px}
+.step p{font-size:10.8px;color:#334155;line-height:1.5}
+.down{text-align:center;color:#0d9488;font-size:17px;font-weight:800;line-height:1.25;margin:2px 0}
+.chain{margin-bottom:14px}
+.chain-t{font-size:11.5px;color:#0f172a;font-weight:700;margin-bottom:7px;background:#f0fdfa;border-radius:6px;padding:6px 9px}
+.r3{background:#fef2f2;border-left:3px solid #dc2626;border-radius:5px;padding:7px 9px;margin-bottom:7px}
+.r3 b{display:block;font-size:11px;color:#991b1b;margin-bottom:2px}
+.r3 span{font-size:10.6px;color:#7f1d1d;line-height:1.5}
+.mfoot{border-top:1px dashed #cbd5e1;padding-top:7px;margin-top:10px;font-size:9.5px;color:#94a3b8;line-height:1.55;display:flex;flex-direction:column;gap:2px}
+@media print{body{background:#fff;padding:0}.mpage{box-shadow:none;border-radius:0;max-width:none;margin:0;page-break-after:always}}
+</style></head><body>
+<div class="mpage">
+  <div class="mhead">
+    <h1>扩产超 700 亿全指 mSAP、国补新增首购 6%、机床出货比 0.90→1.795</h1>
+    <span class="tag">第 1 / 4 屏｜PCB · 车与锂电 · 高端制造</span>
+    <div class="sub">12/31 · 按确定性排序 · 单列流式阅读</div>
+  </div>
+  <div class="cards">
+<div class="mcard" style="border-top-color:#dc2626">
+  <div class="mcard-h"><span class="mno" style="background:#dc2626">1</span><h3>PCB产业链、高端新材料与3C消费电子</h3></div>
+  <p class="mtone">确定性榜首：扩产超 700 亿、排产到 2027 年底，交期 24 个月比政策更能决定格局。</p>
+  <p class="mbody">扩产超 700 亿全指 mSAP，减成法低于 30μm 触物理极限；设备交期超 24 个月加速国产替代。东威排产到 2027 年底，钢壳电池新增三道工序重塑软包供应商验证。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>洪田股份</span><span class='sc'>东威科技</span><span class='sc'>大族数控</span><span class='sc'>芯碁微装</span></div></div>
+  <div class="mrisk"><b>风险：</b>AI 基建与下游需求不及预期；新材料研发认证导入与扩产良率爬坡；PTFE 与碳氢路线未定；超快激光仍依赖海外；钢壳电池新工序导致供应商重新验证。</div>
+</div>
+<div class="mcard" style="border-top-color:#ca8a04">
+  <div class="mcard-h"><span class="mno" style="background:#ca8a04">2</span><h3>新能源车、智能驾驶与锂电储能</h3></div>
+  <p class="mtone">国补超预期向新能源倾斜，燃油车退出统一补贴，渗透率口径分歧最大。</p>
+  <p class="mbody">2027 国补新增首购 6%/上限 1.3 万元，首覆盖年轻人与新家庭，燃油车退出统一补贴。板块估值 2021 年以来低位（头部 10 倍、材料 5 倍多）。比亚迪 80–90 万辆增量对应 130–140 亿利润。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>比亚迪</span><span class='sc'>吉利汽车<i class='bd'>推荐</i></span><span class='sc'>宁德时代</span><span class='sc'>小鹏汽车<i class='bd'>推荐</i></span></div></div>
+  <div class="mrisk"><b>风险：</b>政策细则与 3 月两会财政预算节奏；2027Q2 出口退税退坡；欧盟混动限额与海外建厂盈利；电池消费税 -2% 与铜铝波动；2028 年需求透支。</div>
+</div>
+<div class="mcard" style="border-top-color:#0ea5e9">
+  <div class="mcard-h"><span class="mno" style="background:#0ea5e9">3</span><h3>高端制造、精密机床、工程机械与船舶海工</h3></div>
+  <p class="mtone">中日德订单共振，机床出货比创纪录，出海毛利率比国内高 13.98pct。</p>
+  <p class="mbody">发那科出货比 0.90→1.795、日本单月机床产值创历史新高、德国 2026H1 +14%。冷板液冷与人形机器人是两个新增量。柳工海外占比 50.57%、毛利高国内 13.98pct，造船新接占全球 82%。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>纽威数控</span><span class='sc'>恒立液压</span><span class='sc'>杰克科技</span><span class='sc'>柳工</span></div></div>
+  <div class="mrisk"><b>风险：</b>量产交付与技术路线不及预期；深桑达洁净室毛利低位修复承压；*ST 航图停牌核查；远信工业澄清火箭控制系统仍在论证；服装投资下滑与海外项目盈利兑现。</div>
+</div>
+  </div>
+</div>
+<div class="mpage">
+  <div class="mhead">
+    <h1>算子利用率 98% 把价值量推向超节点、白酒十年底部出清、CoWoS 靠 CPU 做第二增长线</h1>
+    <span class="tag">第 2 / 4 屏｜算力 · 消费医药 · 半导体</span>
+    <div class="sub">12/31 · 按确定性排序 · 单列流式阅读</div>
+  </div>
+  <div class="cards">
+<div class="mcard" style="border-top-color:#d97706">
+  <div class="mcard-h"><span class="mno" style="background:#d97706">1</span><h3>国产算力、超节点与光互连</h3></div>
+  <p class="mtone">竞争从 8 卡服务器转向系统级超节点，连接与网络成了卡点。</p>
+  <p class="mbody">DeepSeek 把昇腾算子利用率提到 98%，价值量转向超节点与连接（32P→128P、56G→224G）。资本开支 1318 亿为去年 2.14 倍。NPO 2027 年由 1000 万套下修至 500–800 万套。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>华丰科技</span><span class='sc'>海光信息</span><span class='sc'>紫光股份</span><span class='sc'>赛意信息</span></div></div>
+  <div class="mrisk"><b>风险：</b>NPO 预期下修至 500 万–800 万套需按实际订单校验；2028 年 DCU 价格回调风险；闭源模型算子适配易断档；FEP 发泡材料与 Socket 卡点。</div>
+</div>
+<div class="mcard" style="border-top-color:#0891b2">
+  <div class="mcard-h"><span class="mno" style="background:#0891b2">2</span><h3>大消费与医药创新药</h3></div>
+  <p class="mtone">白酒十年底部出清，家电补贴结构换血，创新药从 BD 首付转向销售分成。</p>
+  <p class="mbody">白酒十年大周期底部出清，2026Q3 持仓回 2016 年水平，除茅台外多数公允 PE 低于 20 倍。家电 3000→2500 亿、取消白电黑电补贴，转投扫地擦窗机器人。快递单票连 10 个月正增。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>贵州茅台</span><span class='sc'>古井贡酒</span><span class='sc'>科伦博泰</span><span class='sc'>康诺亚</span></div></div>
+  <div class="mrisk"><b>风险：</b>消费需求承压与成本上涨；提价传导不及预期；家电新增品类补贴效果不确定；快递上游社零与网购偏弱；创新药临床与海外审评不确定性。</div>
+</div>
+<div class="mcard" style="border-top-color:#7c3aed">
+  <div class="mcard-h"><span class="mno" style="background:#7c3aed">3</span><h3>半导体设备材料、先进封装与电子元器件</h3></div>
+  <p class="mtone">CoWoS 拐点是 CPU 成第二增长线，存储双轨翻转，端侧价涨量跌。</p>
+  <p class="mbody">CoWoS 拐点是 CPU 成第二增长线（Cloudflare 80 多亿美元订单 90% 为 CPU）；2027 年出货 200 万片/年。存储企业级占比半年翻到一半以上、拿货价环比 +30%。模拟芯片第四轮提价遭拒。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>鼎龙股份</span><span class='sc'>北方华创</span><span class='sc'>力量钻石</span><span class='sc'>佰维存储<i class='bd'>公告</i></span></div></div>
+  <div class="mrisk"><b>风险：</b>存储价格走向原文冲突；模拟芯片过度下单后需求回吐；MLCC 转产效率损失与良率初期偏低；台积电资本开支因工安审查延期；杜邦 OEM 授权底层仍涉美技术。</div>
+</div>
+  </div>
+</div>
+<div class="mpage">
+  <div class="mhead">
+    <h1>国新近 700 亿+诚通超 600 亿、铜进 15%/30% 关税阶梯、煤炭春节前批完核增</h1>
+    <span class="tag">第 3 / 4 屏｜宏观策略 · 周期资源</span>
+    <div class="sub">12/31 · 按确定性排序 · 单列流式阅读</div>
+  </div>
+  <div class="cards">
+<div class="mcard" style="border-top-color:#475569">
+  <div class="mcard-h"><span class="mno" style="background:#475569">1</span><h3>宏观经济、地缘与市场策略</h3></div>
+  <p class="mtone">稳市机制常态化，但盘面是极致防御，黄白线分裂到 4000 只下跌。</p>
+  <p class="mbody">稳市机制常态化：国新近 700 亿+诚通超 600 亿合计超 1300 亿，中字头利润占 A 股近 50%。周三成交 1.2 万亿但上证 50 +1.4% 对中证 2000 -2.36%、超 4000 只下跌，跌停由 15 回 47 家。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>国有大型银行</span><span class='sc'>债券 ETF 511010</span><span class='sc'>黄金 ETF 518800</span><span class='sc'>半导体设备 159516</span></div></div>
+  <div class="mrisk"><b>风险：</b>30Y 美债回升至 5.7%；地缘与政治溢出；科技叙事破位叠加银行估值创新高；量化与主动 ETF 风格漂移；情绪连板晋级脆弱。</div>
+</div>
+<div class="mcard" style="border-top-color:#be185d">
+  <div class="mcard-h"><span class="mno" style="background:#be185d">2</span><h3>周期资源、煤炭与石化商品</h3></div>
+  <p class="mtone">铜进入 15%/30% 关税阶梯，煤炭春节前批完核增，大宗总量已见顶。</p>
+  <p class="mbody">铜进入 15%/30% 关税阶梯，红利在本土化加工：海亮得州 9 万吨铜管+欧洲 5.2 万吨，2026–27 净利 +69%/+109%、PE 15.9/7.6 倍。煤炭第二批核增约 1400 万吨要求春节前批完。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>海亮材料</span><span class='sc'>云铝股份</span><span class='sc'>中远海控</span><span class='sc'>三友化工<i class='bd'>公告</i></span></div></div>
+  <div class="mrisk"><b>风险：</b>铜关税预期反复；煤炭新建矿手续与投产不及预期；能化受地缘与 OPEC+ 政策扰动；高利率周期压制商品金融属性；海亮材料汇率波动。</div>
+</div>
+  </div>
+</div>
+<div class="mpage">
+  <div class="mhead">
+    <h1>机器人 H2 真实交付腰斩、PQC 提前到 2027 但甲方预算砍到 2024 年的 10%</h1>
+    <span class="tag">第 4 / 4 屏｜具身智能 · 网安 PQC</span>
+    <div class="sub">12/31 · 按确定性排序 · 单列流式阅读</div>
+  </div>
+  <div class="cards">
+<div class="mcard" style="border-top-color:#4f46e5">
+  <div class="mcard-h"><span class="mno" style="background:#4f46e5">1</span><h3>具身智能与人形机器人</h3></div>
+  <p class="mtone">H2 真实交付腰斩，产业从技术验证转向商业验证。</p>
+  <p class="mbody">H2 真实交付增速较 H1 腰斩，渠道发货≠签收报关交付；消费级占比 61%→52%、复购率仅 10% 多，增量在科研 EDU 与工业 B 系列。服务价已从 100–300 元/小时降到 20 来元。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>雷赛智能</span><span class='sc'>南山智尚</span><span class='sc'>捷昌驱动</span><span class='sc'>奥比中光<i class='bd'>重点</i></span></div></div>
+  <div class="mrisk"><b>风险：</b>成功率/成本/时延三道门槛；sim-to-real 差距与可靠性不足；技术路线未收敛；供应链认证周期长；消费级萎缩与租赁复购率仅 10% 多。</div>
+</div>
+<div class="mcard" style="border-top-color:#0f766e">
+  <div class="mcard-h"><span class="mno" style="background:#0f766e">2</span><h3>AI应用、网络安全、数据灾备与后量子密码（PQC）</h3></div>
+  <p class="mtone">多空尖锐对撞：PQC 提前到 2027，但甲方预算砍到 2024 年的 10%。</p>
+  <p class="mbody">多头：PQC 由 2033 提前到 2027、国有大行预算占比 10%→15%、漏洞窗口 21 天缩到 2 小时。空头：甲方预算最极端剩 2024 年的 10%，AI 安全吃的是存量预算。灾备因四部法规刚性最高。</p>
+  <div class="mstk"><span class="mstk-t">代表标的</span><div class="scs"><span class='sc'>深信服</span><span class='sc'>达梦数据</span><span class='sc'>太极股份</span><span class='sc'>奇安信-U<i class='bd'>映射</i></span></div></div>
+  <div class="mrisk"><b>风险：</b>甲方预算缩减超预期；订阅与托管模式国内难推广；灾备竞争加剧；三未信安触发严重异动与天融信炸板；吉大正元澄清无抗量子密码收入。</div>
+</div>
+  </div>
+</div>
+</body></html>
