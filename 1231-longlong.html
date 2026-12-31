@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1231 龙龙版</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#eef1f6;color:#0f172a;font-family:"Microsoft YaHei","PingFang SC",sans-serif;padding:20px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto}
+.top{background:#0f172a;color:#fff;border-radius:14px;padding:20px 22px;margin-bottom:16px}
+.top h1{font-size:20px;letter-spacing:.5px}
+.top h1 span{color:#5eead4}
+.top .day{font-size:12px;color:#94a3b8;margin-top:4px}
+.digest{margin-top:12px;background:rgba(94,234,212,.1);border-left:3px solid #5eead4;border-radius:6px;padding:10px 12px;font-size:13.5px;color:#e2e8f0}
+.tags{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{background:#1e293b;color:#5eead4;font-size:11.5px;padding:3px 10px;border-radius:999px;border:1px solid #334155}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.ll-card{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 2px 10px rgba(15,23,42,.06);border-top:3px solid #0d9488;display:flex;flex-direction:column}
+.ll-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.ll-no{background:#0d9488;color:#fff;font-size:12px;width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-weight:700}
+.ll-head h3{font-size:14.5px;color:#0f172a}
+.ll-tone{font-size:12.5px;color:#0f766e;font-weight:600;margin-bottom:8px}
+.ll-nodes{list-style:none;display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.ll-nodes li{font-size:12.5px;color:#334155;padding-left:12px;position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ll-nodes li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:#0d9488}
+.ll-risk{font-size:11.5px;color:#991b1b;background:#fef2f2;border-left:3px solid #dc2626;border-radius:4px;padding:5px 8px;margin-bottom:8px}
+.ll-top{font-size:11.5px;color:#475569;background:#f1f5f9;border-radius:4px;padding:5px 8px;margin-top:auto}
+.ll-top b,.ll-risk b{font-weight:700}
+.foot{text-align:center;font-size:11px;color:#94a3b8;padding:16px 0 4px}
+
+.wkbox{margin:0 0 12px;padding:11px 13px 12px;border-left:3px solid #6366f1;background:#f5f7ff;border-radius:0 7px 7px 0}
+.wkbox h4{font-size:12px;font-weight:700;color:#4338ca;margin:0 0 7px;letter-spacing:.6px}
+.wkbox h4::after{content:"  近一周板块进展与判断变化";font-size:10.5px;font-weight:500;color:#818cf8;letter-spacing:0}
+.wkbox ul.pts li{color:#374151;font-size:12.6px}
+.wkbox ul.pts li::before{background:#6366f1}
+.wkbox .pt-lead{font-size:12.6px;line-height:1.62;color:#312e81;font-weight:600;margin:0 0 5px}
+.ll-wk{margin:0 0 9px;padding:8px 10px;border-left:3px solid #6366f1;background:#f5f7ff;border-radius:0 6px 6px 0;font-size:12.3px;line-height:1.62;color:#334155}
+.ll-wk b{color:#4338ca;font-weight:700}
+@media(max-width:640px){.wkbox{padding:9px 10px 10px}.wkbox ul.pts li{font-size:12.2px}}
+</style></head><body><div class="wrap">
+<div class="top">
+  <h1>2026-12-31 <span>龙龙版</span>｜十大板块速查（按确定性排序）</h1>
+  <div class="day">周四 · 1231 产业研究汇编 10 大板块 · 行情口径截至 12/30</div>
+  <div class="digest">12/31 期汇编按确定性重排为 10 大板块，行情口径截至 12/30：周三成交由 1.15 万亿升至 1.2 万亿以上（较周二增量 856 亿、其中 680 亿在首小时）、上证 50 +1.4% 对中证 2000 -2.36%、首板由 53 家降至 33 家、跌停由 15 家回升至 47 家、一进二晋级率仅 13.21%。这一期真正的大洗牌是排序本身——PCB 登顶第 1（扩产超 700 亿元、东威排产到 2027 年底），具身智能由第 1 降到第 9（2026H1 渠道口径增 92% 含囤货脉冲、H2 真实交付腰斩），网安由第 2 降到第 10（甲方预算最极端砍到 2024 年的 10%）。</div>
+  <div class="tags"><span class="tag">周三成交 1.2 万亿+</span><span class="tag">PCB 扩产超 700 亿登顶</span><span class="tag">机器人 H2 真实交付腰斩</span><span class="tag">甲方网安预算砍至 10%</span></div>
+</div>
+<div class="grid">
+<section class="ll-card" style="border-top-color:#dc2626">
+  <div class="ll-head"><span class="ll-no" style="background:#dc2626">一</span><h3>PCB产业链、高端新材料与3C消费电子</h3></div>
+  <p class="ll-tone">确定性榜首：扩产超 700 亿、排产到 2027 年底，交期 24 个月比政策更能决定格局。</p>
+  <ul class="ll-nodes"><li>2026 年国内 PCB 扩产投资累计超 700 亿元，基本指向 mSAP（减成法低于 30μm 触物理极限）</li><li>海外高端设备交期超 24 个月；国产曝光机套准 ±0.35μm、关键部件 100% 国产替代</li><li>苹果 iPhone 18 Pro 与 Duo 均用钢壳电池，新增环焊/注液孔封焊/质谱检漏三道工序</li></ul>
+  <p class="ll-wk"><b>一周变化：</b>上期 AI 服务器板只是算力板块的一条子线，本期 PCB 独立登顶确定性第 1：扩产投资累计超 700 亿元、东威排产到 2027 年底，海外高端设备交期超 24 个月把交付优势推向国产替代。</p>
+  <p class="ll-risk"><b>风险：</b>AI 基建与下游需求不及预期；新材料研发认证导入与扩产良率爬坡；PTFE 与碳氢路线未定；超快激光仍依赖海外；钢壳电池新工序导致供应商重新验证。</p>
+  <p class="ll-top"><b>标的：</b>洪田股份 · 东威科技 · 大族数控 · 芯碁微装</p>
+</section>
+<section class="ll-card" style="border-top-color:#ca8a04">
+  <div class="ll-head"><span class="ll-no" style="background:#ca8a04">二</span><h3>新能源车、智能驾驶与锂电储能</h3></div>
+  <p class="ll-tone">国补超预期向新能源倾斜，燃油车退出统一补贴，渗透率口径分歧最大。</p>
+  <ul class="ll-nodes"><li>2027 国补新增直接首购补贴 6%/上限 1.3 万元，首覆盖年轻人/新家庭/县乡无车群体，燃油车退出统一补贴</li><li>板块估值处 2021 年以来低位：头部约 10 倍、材料龙头 10 倍以下甚至 5 倍多</li><li>1 月核心电池厂排产环比 -5% 至 -10%、同比近 +20%；2027Q1 龙头 240–257GWh</li></ul>
+  <p class="ll-wk"><b>一周变化：</b>上期这个位置讲的是电网与储能，本期换成整车：2027 国补新增首购补贴 6%、燃油车退出全国统一补贴，渗透率则有 60%、72% 与 61%→75% 三个口径并存。</p>
+  <p class="ll-risk"><b>风险：</b>政策细则与 3 月两会财政预算节奏；2027Q2 出口退税退坡；欧盟混动限额与海外建厂盈利；电池消费税 -2% 与铜铝波动；2028 年需求透支。</p>
+  <p class="ll-top"><b>标的：</b>比亚迪 · 吉利汽车 · 宁德时代 · 松原安全</p>
+</section>
+<section class="ll-card" style="border-top-color:#0ea5e9">
+  <div class="ll-head"><span class="ll-no" style="background:#0ea5e9">三</span><h3>高端制造、精密机床、工程机械与船舶海工</h3></div>
+  <p class="ll-tone">中日德订单共振，机床出货比创纪录，出海毛利率比国内高 13.98pct。</p>
+  <ul class="ll-nodes"><li>发那科订单出货比 0.90(25Q3)→1.795(26Q3)；日本 9 月单月 2232.05 亿日元（+60.41%）创历史新高</li><li>杰克科技全球份额 22.5%，艾妮无人化产线 30.8 万/台、单线 7 台、用工 -70%、回收期 1.5–2 年</li><li>中国造船新接订单占全球 82%、手持 72%；柳工 26H1 海外占比 50.57%、毛利高国内 13.98pct</li></ul>
+  <p class="ll-wk"><b>一周变化：</b>上期制造链没有独立位置，本期升到第 3：发那科订单出货比 0.90→1.795、日本 9 月单月机床产值创历史新高，柳工海外占比首过半、毛利率高出国内 13.98pct。</p>
+  <p class="ll-risk"><b>风险：</b>量产交付与技术路线不及预期；深桑达洁净室毛利低位修复承压；*ST 航图停牌核查；远信工业澄清火箭控制系统仍在论证；服装投资下滑与海外项目盈利兑现。</p>
+  <p class="ll-top"><b>标的：</b>纽威数控 · 恒立液压 · 杰克科技 · 柳工</p>
+</section>
+<section class="ll-card" style="border-top-color:#d97706">
+  <div class="ll-head"><span class="ll-no" style="background:#d97706">四</span><h3>国产算力、超节点与光互连</h3></div>
+  <p class="ll-tone">竞争从 8 卡服务器转向系统级超节点，连接与网络成了卡点。</p>
+  <ul class="ll-nodes"><li>DeepSeek 把昇腾 Tensor 算子利用率提至 98% 以上，几乎所有芯片将以超节点出货，网络与连接成卡点</li><li>2026H1 阿里腾讯百度资本开支合计 1318 亿元（去年同期 2.14 倍）；字节 2027Q1 审厂、Q2 底至 Q3 大规模放量</li><li>NPO 2027 年由原预计 1000 万套下修至 500 万–800 万套；CPO 二代 DFAU 2027 年 7 月放量</li></ul>
+  <p class="ll-wk"><b>一周变化：</b>上期主线是摩尔线程十万卡与 S6088 管制，本期重心换到超节点放量与连接：DeepSeek 把昇腾算子利用率提到 98% 以上，NPO 2027 年预期由 1000 万套下修到 500–800 万套。</p>
+  <p class="ll-risk"><b>风险：</b>NPO 预期下修至 500 万–800 万套需按实际订单校验；2028 年 DCU 价格回调风险；闭源模型算子适配易断档；FEP 发泡材料与 Socket 卡点。</p>
+  <p class="ll-top"><b>标的：</b>华丰科技 · 海光信息 · 紫光股份 · 天孚通信</p>
+</section>
+<section class="ll-card" style="border-top-color:#0891b2">
+  <div class="ll-head"><span class="ll-no" style="background:#0891b2">五</span><h3>大消费与医药创新药</h3></div>
+  <p class="ll-tone">白酒十年底部出清，家电补贴结构换血，创新药从 BD 首付转向销售分成。</p>
+  <ul class="ll-nodes"><li>白酒迎十年大周期底部出清，2026Q3 持仓回 2016 年水平；除茅台外多数公允 PE 低于 20 倍</li><li>家电以旧换新 3000→2500 亿，取消白电黑电补贴，新增扫地/擦窗机器人、燃气灶与壁挂炉（补贴约 15%）</li><li>11 月快递单票收入 7.84 元（+2.9%）连 10 个月正增；创新药 26H1 净利 435 亿（+77%）、出海 1740 亿美元占全球 31%</li></ul>
+  <p class="ll-wk"><b>一周变化：</b>上期只讲创新药扭亏与 CXO 低估值，本期并入白酒、家电与快递：白酒到十年大周期底部出清、家电取消白电黑电补贴转投扫地擦窗机器人、快递单票收入连 10 个月正增。</p>
+  <p class="ll-risk"><b>风险：</b>消费需求承压与成本上涨；提价传导不及预期；家电新增品类补贴效果不确定；快递上游社零与网购偏弱；创新药临床与海外审评不确定性。</p>
+  <p class="ll-top"><b>标的：</b>贵州茅台 · 科伦博泰 · 石头科技 · 中通快递</p>
+</section>
+<section class="ll-card" style="border-top-color:#7c3aed">
+  <div class="ll-head"><span class="ll-no" style="background:#7c3aed">六</span><h3>半导体设备材料、先进封装与电子元器件</h3></div>
+  <p class="ll-tone">CoWoS 拐点是 CPU 成第二增长线，存储双轨翻转，端侧价涨量跌。</p>
+  <ul class="ll-nodes"><li>CoWoS 2026 年底 12–13 万片/月、全年 100 万片；拐点是 CPU 成第二增长线（Cloudflare 80 多亿美元订单约 90% 为 CPU）</li><li>存储企业级营收占比由不足 20% 升至 2026Q3 一半以上，企业级/消费级拿货价环比均涨约 30%</li><li>模拟芯片第四轮提价遭客户明确拒绝；MLCC 消费高容 0603 106 由 120 元跌至 18–19 元</li></ul>
+  <p class="ll-wk"><b>一周变化：</b>上期半导体只是算力板块的材料支线，本期独立成章第 6：CoWoS 的拐点是 CPU 成第二增长线（Cloudflare 80 多亿美元订单约 90% 是 CPU），存储企业级占比半年翻到一半以上、拿货价环比涨 30%。</p>
+  <p class="ll-risk"><b>风险：</b>存储价格走向原文冲突；模拟芯片过度下单后需求回吐；MLCC 转产效率损失与良率初期偏低；台积电资本开支因工安审查延期；杜邦 OEM 授权底层仍涉美技术。</p>
+  <p class="ll-top"><b>标的：</b>鼎龙股份 · 三环集团 · 佰维存储 · 南大光电</p>
+</section>
+<section class="ll-card" style="border-top-color:#475569">
+  <div class="ll-head"><span class="ll-no" style="background:#475569">七</span><h3>宏观经济、地缘与市场策略</h3></div>
+  <p class="ll-tone">稳市机制常态化，但盘面是极致防御，黄白线分裂到 4000 只下跌。</p>
+  <ul class="ll-nodes"><li>国新累计近 700 亿+诚通超 600 亿，两家合计超 1300 亿；中字头占 A 股数量 7–8% 但利润近 50%</li><li>周三成交 1.15→1.2 万亿以上（增量 856 亿、首小时 680 亿），上证 50 +1.4% 对中证 2000 -2.36%、下跌个股超 4000 只</li><li>首板 53→33 家、跌停 15→47 家、一进二晋级率 13.21%；沪指 3600 点与 5 日均线为短线防守位</li></ul>
+  <p class="ll-wk"><b>一周变化：</b>上期定调「价值为主、配置大于轮动」，本期重心换到稳市机制与盘面结构：国新近 700 亿、诚通超 600 亿合计超 1300 亿，周三成交 1.2 万亿但上证 50 +1.4% 对中证 2000 -2.36%，跌停由 15 家回到 47 家。</p>
+  <p class="ll-risk"><b>风险：</b>30Y 美债回升至 5.7%；地缘与政治溢出；科技叙事破位叠加银行估值创新高；量化与主动 ETF 风格漂移；情绪连板晋级脆弱。</p>
+  <p class="ll-top"><b>标的：</b>国有大行 · 债券 511010 · 黄金 518800 · 港股通红利</p>
+</section>
+<section class="ll-card" style="border-top-color:#be185d">
+  <div class="ll-head"><span class="ll-no" style="background:#be185d">八</span><h3>周期资源、煤炭与石化商品</h3></div>
+  <p class="ll-tone">铜进入 15%/30% 关税阶梯，煤炭春节前批完核增，大宗总量已见顶。</p>
+  <ul class="ll-nodes"><li>2027/1/1 美对精炼铜征 15%、2028/1/1 升至 30%；欧委会 11/11 对中国等四国铜管反倾销初裁</li><li>煤炭第二批保供核增约 1400 万吨（焦煤仅约 10%），地方 1/10 至下旬批完、要求春节前完成</li><li>布伦特现货 61→91 美元、年内触及 135；美 SPR 释放 1.56 亿桶降至 1982 年 5 月来最低</li></ul>
+  <p class="ll-wk"><b>一周变化：</b>上期是精草 770 吨与钼破三年新高，本期换成关税与保供：1 月 1 日美国对精炼铜征 15%、2028 年升至 30%，煤炭第二批保供核增约 1400 万吨、要求春节前批完。</p>
+  <p class="ll-risk"><b>风险：</b>铜关税预期反复；煤炭新建矿手续与投产不及预期；能化受地缘与 OPEC+ 政策扰动；高利率周期压制商品金融属性；海亮材料汇率波动。</p>
+  <p class="ll-top"><b>标的：</b>海亮材料 · 云铝股份 · 中远海控 · 三友化工</p>
+</section>
+<section class="ll-card" style="border-top-color:#4f46e5">
+  <div class="ll-head"><span class="ll-no" style="background:#4f46e5">九</span><h3>具身智能与人形机器人</h3></div>
+  <p class="ll-tone">H2 真实交付腰斩，产业从技术验证转向商业验证。</p>
+  <ul class="ll-nodes"><li>2026H1 渠道口径增 92% 含囤货脉冲，H2 进去库、真实交付增速较 H1 腰斩；消费级占比 61%→52%</li><li>高质量真实物理交互数据仅约 50 万小时 vs 需求约 1000 万小时；服务价由 100–300 元/小时降至 20 来元</li><li>全球市场 2026E 131 亿元（中国 30 亿）；2026 年 1–11 月 84 家链企冲刺 IPO（24 上市/58 排队）</li></ul>
+  <p class="ll-wk"><b>一周变化：</b>上期这个板块是全榜主线、讲数采 2000 万→1 亿小时，本期降到第 9：2026H1 渠道口径增 92% 含囤货脉冲，H2 真实交付增速较 H1 腰斩，服务价已由 100–300 元/小时降到 20 来元。</p>
+  <p class="ll-risk"><b>风险：</b>成功率/成本/时延三道门槛；sim-to-real 差距与可靠性不足；技术路线未收敛；供应链认证周期长；消费级萎缩与租赁复购率仅 10% 多。</p>
+  <p class="ll-top"><b>标的：</b>雷赛智能 · 奥比中光 · 凡拓数创 · 南山智尚</p>
+</section>
+<section class="ll-card" style="border-top-color:#0f766e">
+  <div class="ll-head"><span class="ll-no" style="background:#0f766e">十</span><h3>AI应用、网络安全、数据灾备与后量子密码（PQC）</h3></div>
+  <p class="ll-tone">多空尖锐对撞：PQC 提前到 2027，但甲方预算砍到 2024 年的 10%。</p>
+  <ul class="ll-nodes"><li>PQC 迁移由 2033 提前至 2027；国有大行网安预算占比 10%→15%，漏洞窗口由 21 天缩到不到 2 小时</li><li>甲方预算大幅削减，最极端某央企下属仅剩 2024 年的 10%、多数减至 50% 以下，AI 安全吃的是存量预算</li><li>乐观派 2027 年 AI 网关/AI 安全平台增速超 70%；三未信安触发严重异动、吉大正元澄清无抗量子收入</li></ul>
+  <p class="ll-wk"><b>一周变化：</b>上期排第 2、讲 AI 辅助入侵两月 11 倍，本期降到第 10：多头有 PQC 迁移由 2033 提前到 2027、国有大行预算占比 10%→15%，空头有甲方预算砍到 2024 年的 10%、AI 安全吃的是存量预算。</p>
+  <p class="ll-risk"><b>风险：</b>甲方预算缩减超预期；订阅与托管模式国内难推广；灾备竞争加剧；三未信安触发严重异动与天融信炸板；吉大正元澄清无抗量子密码收入。</p>
+  <p class="ll-top"><b>标的：</b>深信服 · 达梦数据 · 太极股份 · 宇信科技</p>
+</section>
+</div>
+<div class="foot">内容源自原材料整理，不构成投资建议</div>
+</div></body></html>
