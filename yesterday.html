@@ -548,7 +548,7 @@ TABLE.vchk td:nth-child(2){font-weight:600;width:170px}
 
 <body>
 
-<div id="ybar" style="max-width:760px;margin:8px auto 0;padding:9px 13px;border-radius:10px;background:#EEF2FF;border:1px solid #D7DFFF;color:#3B5BDB;font-size:12.5px;line-height:1.65">📌 本页只放<b>昨天</b>一期 · <b id="ydTip">—</b><span style="color:#8890B5">　（每天自动跟随前一日）</span><br><a href="./index.html" style="color:#3B5BDB;text-decoration:underline">看全部日期 →</a>　<a href="./1231-phone.html" style="color:#3B5BDB;text-decoration:underline">昨日竖版图 →</a></div>
+<div id="ybar" style="max-width:760px;margin:8px auto 0;padding:9px 13px;border-radius:10px;background:#EEF2FF;border:1px solid #D7DFFF;color:#3B5BDB;font-size:12.5px;line-height:1.65">📌 本页只放<b>昨天</b>一期 · <b id="ydTip">—</b><span style="color:#8890B5">　（每天自动跟随前一日）</span><br><a href="./index.html" style="color:#3B5BDB;text-decoration:underline">看全部日期 →</a>　<a id="ydPhone" href="./index.html" style="display:none;color:#3B5BDB;text-decoration:underline">本日竖版信息图 →</a></div>
 <header>
 
   <div class="hrow">
@@ -1470,4 +1470,4 @@ if ('serviceWorker' in navigator) {
 </body>
 
 </html>
-try{ var _it=DAYS[0], _e=document.getElementById('ydTip'); if(_e) _e.textContent=(_it.label||_it.key)+' '+_it.wd+'（'+_it.key+'）'; }catch(e){}
+try{ var _it=DAYS[0], _e=document.getElementById('ydTip'); if(_e) _e.textContent=(_it.label||_it.key)+' '+_it.wd+'（'+_it.key+'）'; var _mmdd=_it.key.slice(5,7)+_it.key.slice(8,10), _pa=document.getElementById('ydPhone'); if(_pa){ _pa.href='./'+_mmdd+'-phone.html'; fetch(_pa.href,{method:'HEAD'}).then(function(r){ if(r.ok) _pa.style.display='inline'; }).catch(function(){}); } }catch(e){}
